@@ -52,6 +52,13 @@ test('normalizeRules keeps 0 and clamps out-of-range values', () => {
   assert.equal(normalizeRules({ fishMealsPerWeek: 'abc' }).fishMealsPerWeek, 1);
 });
 
+test('normalizeRules checks the shopping day and how long the food lasts', () => {
+  const of = (raw) => { const r = normalizeRules(raw); return [r.shoppingDay, r.shoppingCoversDays]; };
+  assert.deepEqual(of({}), ['Torsdag', 17]);
+  assert.deepEqual(of({ shoppingDay: 'Lördag', shoppingCoversDays: '7' }), ['Lördag', 7]);
+  assert.deepEqual(of({ shoppingDay: 'Someday', shoppingCoversDays: 99 }), ['Torsdag', 21]);
+});
+
 test('generated week follows the default rules without repeats', () => {
   const rules = normalizeRules({});
   for (let run = 0; run < 50; run += 1) {

@@ -11,7 +11,8 @@ const { getCategoryOverrides } = require('../data/deals');
 const { nameKey } = require('../data/deal-name');
 const { classifyDeal } = require('./categories');
 const { getDealsForDisplay } = require('./display');
-const { startOfWeek } = require('../utils/scheduler');
+const { DAYS, startOfWeek } = require('../utils/scheduler');
+const { DEFAULT_RULES } = require('../utils/rules');
 
 const MAIN_INGREDIENT_CATEGORIES = ['kott', 'kottfars', 'kyckling', 'korv', 'fisk', 'vego'];
 
@@ -83,17 +84,26 @@ function rankStores(meals, deals, storeIds, overrides = new Map()) {
     .map(({ storeId, mealCount }) => ({ storeId, mealCount }));
 }
 
-// The days deals are bought for: shopping happens before Friday, so from
-// Friday this week (or today, if later) through Sunday two weeks ahead.
-// Returns { start, end } as local dates, end exclusive.
-function dealPeriod(now = new Date()) {
+// The days food is bought for in the week of `monday`: from the day after
+// shoppingDay, shoppingCoversDays days (see rules.js). Returns { start, end }
+// as local dates, end exclusive.
+function shoppingPeriod(monday, { shoppingDay, shoppingCoversDays } = DEFAULT_RULES) {
+  const first = DAYS.indexOf(shoppingDay) + 1;
+  const day = (offset) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + offset);
+  return { start: day(first), end: day(first + shoppingCoversDays) };
+}
+
+// The days to plan with the current deals: what's left of this week's
+// shopping period, or next week's when this one is already over. With the
+// default rules: Friday (or today, if later) through Sunday two weeks ahead.
+function dealPeriod(now = new Date(), rules = DEFAULT_RULES) {
   const monday = startOfWeek(now);
-  const friday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 4);
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return {
-    start: today > friday ? today : friday,
-    end: new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 21)
-  };
+  let { start, end } = shoppingPeriod(monday, rules);
+  if (end <= today) {
+    ({ start, end } = shoppingPeriod(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7), rules));
+  }
+  return { start: today > start ? today : start, end };
 }
 
 // Main-ingredient deals valid right now (in the deals tab's order).
@@ -106,14 +116,16 @@ async function getCurrentMainDeals(now = new Date()) {
   );
 }
 
-// Everything the schedule needs about deals right now:
+// Everything the schedule needs about deals right now, with the (normalized)
+// rules:
 //   period          – the days deals are bought for
 //   storeRanking    – the shopping stores, most meals with deals first
-//   storeId         – the store to shop at: `chosenStore`, or the best one
+//   storeId         – the store to shop at: rules.shoppingStore, or the best one
 //   dealsByMealId   – Map of meal id -> its deals at that store
 //   preferredMealIds – meals to pick first (those with deals)
 //   mainByMealId    – each meal's main-ingredient categories
-async function getDealPlanning(meals, { shoppingStores = [], chosenStore = 'auto' } = {}, now = new Date()) {
+async function getDealPlanning(meals, rules, now = new Date()) {
+  const { shoppingStores, shoppingStore: chosenStore } = rules;
   const overrides = await getCategoryOverrides();
   const deals = (await getCurrentMainDeals(now)).filter((deal) => shoppingStores.includes(deal.storeId));
   const storeRanking = rankStores(meals, deals, shoppingStores, overrides);
@@ -128,7 +140,7 @@ async function getDealPlanning(meals, { shoppingStores = [], chosenStore = 'auto
     if (mealDeals.length) dealsByMealId.set(meal.id, mealDeals);
   }
   return {
-    period: dealPeriod(now),
+    period: dealPeriod(now, rules),
     storeRanking,
     storeId,
     dealsByMealId,
@@ -146,5 +158,6 @@ module.exports = {
   getDealPlanning,
   ingredientCategory,
   mainIngredientCategories,
-  rankStores
+  rankStores,
+  shoppingPeriod
 };

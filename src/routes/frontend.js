@@ -59,10 +59,8 @@ router.get('/', async (req, res) => {
   res.render('frontend', await getFrontendData());
 });
 
-// Preview of a new, more designed public page; same data as '/'.
-router.get('/ny', async (req, res) => {
-  res.render('frontend-ny', await getFrontendData());
-});
+// An earlier trial design lived here; keep old bookmarks working.
+router.get('/ny', (_req, res) => res.redirect('/frontend'));
 
 router.get('/ha', async (req, res) => {
   res.render('frontend-ha', await getFrontendData());

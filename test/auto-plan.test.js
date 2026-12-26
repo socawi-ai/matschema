@@ -7,7 +7,7 @@ const path = require('path');
 process.env.MATSCHEMA_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'matschema-auto-'));
 
 const store = require('../src/data/store');
-const { lockDue, offersArrived, planDue, runAutoPlan } = require('../src/schedule/auto');
+const { lockDue, offersArrived, planDue, planningTimeText, runAutoPlan } = require('../src/schedule/auto');
 const { lockBoughtDays } = require('../src/utils/scheduler');
 const { normalizeRules } = require('../src/utils/rules');
 
@@ -33,6 +33,45 @@ test('planning is due Monday–Thursday once the offers are in, or from Tuesday 
   assert.equal(planDue(at(11, 9), {}, true), false, 'Sunday');
   assert.equal(planDue(at(13, 9), { plannedWeek: '2026-10-12' }, true), false, 'already planned this week');
   assert.equal(planDue(at(13, 9), { plannedWeek: '2026-10-05' }, true), true, 'planned last week');
+});
+
+test('locking and planning follow the shopping day', () => {
+  const rules = (shoppingDay, shoppingCoversDays) => ({ shoppingDay, shoppingCoversDays });
+  const saturday = rules('Lördag', 7);
+  assert.equal(planDue(at(17, 20), {}, true, saturday), true, 'still time on Saturday');
+  assert.equal(planDue(at(18, 0), {}, true, saturday), false);
+  assert.deepEqual(lockDue(at(17, 23), {}, saturday), { week: '2026-10-05', until: '2026-10-18' }, 'not this week yet');
+  assert.deepEqual(lockDue(at(18, 0), {}, saturday), { week: '2026-10-12', until: '2026-10-25' });
+
+  const sunday = rules('Söndag', 7);
+  assert.equal(planDue(at(18, 23), {}, true, sunday), true);
+  assert.deepEqual(lockDue(at(19, 0), {}, sunday), { week: '2026-10-12', until: '2026-10-26' }, 'on Monday, for that week');
+
+  const monday = rules('Måndag', 7);
+  assert.equal(planDue(at(12, 5), {}, false, monday), false);
+  assert.equal(planDue(at(12, 6), {}, false, monday), true, 'cannot wait until Tuesday');
+  assert.equal(planDue(at(13, 7), {}, true, monday), false, 'already shopped');
+  assert.deepEqual(lockDue(at(13, 0), {}, monday), { week: '2026-10-12', until: '2026-10-20' });
+
+  assert.equal(planningTimeText(normalizeRules({})), 'måndag–torsdag när veckans erbjudanden har kommit, senast tisdag kl. 06');
+  assert.equal(planningTimeText(monday), 'måndag när veckans erbjudanden har kommit, senast måndag kl. 06');
+});
+
+test('re-planning reaches the end of the period with a short horizon', async () => {
+  const { fillSchedule } = require('../src/schedule/fill');
+  const mealIds = [];
+  for (const [name, tags] of [['a', ['regular']], ['b', ['regular']], ['c', ['regular']]]) {
+    mealIds.push((await store.addMeal(name, [], tags)).id);
+  }
+  const rules = { fishMealsPerWeek: 0, vegetarianMealsPerWeek: 0, specialDays: [], planningHorizonWeeks: 1 };
+  await store.saveRules(normalizeRules({ ...rules, shoppingDay: 'Söndag', shoppingCoversDays: 21 }));
+  await fillSchedule({ now: at(13) });
+  assert.equal((await store.getSchedules()).length, 1, 'filling empty days keeps to the horizon');
+  await fillSchedule({ replan: true, now: at(13) });
+  assert.equal((await store.getSchedules()).length, 4);
+
+  for (const week of await store.getSchedules()) await store.deleteScheduleById(week.id);
+  for (const id of mealIds) await store.deleteMealById(id);
 });
 
 test('offers count as in when every shopping store is fetched this week and has new deals', () => {
@@ -75,6 +114,9 @@ test('a week of automatic planning: plan, lock on Friday, then only the new week
   assert.equal((await store.getSchedules()).length, 0);
 
   await store.saveRules(normalizeRules({ autoPlan: true }));
+  assert.equal(await runAutoPlan(at(13, 7)), null, 'does nothing without stores');
+  const { addDealStore } = require('../src/data/deals');
+  await addDealStore({ id: 'willys:2120', chain: 'willys', externalId: '2120', name: 'Willys Östersund' });
   const days = async () => (await store.getSchedules()).flatMap((s) => s.entries);
 
   // Tuesday: no offers fetched in the test, so the fallback plans.

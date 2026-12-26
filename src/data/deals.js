@@ -43,6 +43,27 @@ async function setDealStoreEnabled(storeId, enabled) {
   });
 }
 
+// Adds a store ({ id, chain, externalId, name }) last in the list. Returns
+// false when it's already there.
+async function addDealStore({ id, chain, externalId, name }) {
+  return inTransaction(async (db) => {
+    const result = await db.run(
+      `INSERT OR IGNORE INTO deal_stores (id, chain, external_id, name, sort_order)
+       VALUES (?, ?, ?, ?, (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM deal_stores))`,
+      id,
+      chain,
+      externalId,
+      name
+    );
+    return result.changes > 0;
+  });
+}
+
+// Deletes a store; its deals go with it (foreign key).
+async function deleteDealStore(storeId) {
+  return inTransaction(async (db) => (await db.run('DELETE FROM deal_stores WHERE id = ?', storeId)).changes > 0);
+}
+
 // Replaces everything stored for one store with a fresh fetch. Only called
 // after a successful fetch, so a failing source keeps its previous deals.
 async function replaceStoreDeals(storeId, deals) {
@@ -149,6 +170,8 @@ async function setCategoryOverride(name, category) {
 }
 
 module.exports = {
+  addDealStore,
+  deleteDealStore,
   getCategoryOverrides,
   getCurrentDeals,
   getDealStores,

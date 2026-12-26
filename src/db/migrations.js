@@ -27,6 +27,10 @@ const MIGRATIONS = [
   {
     name: 'Logga ut andra inloggningar när lösenordet byts',
     up: addUserSessionVersion
+  },
+  {
+    name: 'Låt varje hushåll välja sina egna butiker',
+    up: letHouseholdsChooseStores
   }
 ];
 
@@ -39,7 +43,7 @@ async function runMigrations(db, dataDir) {
 
     await db.exec('BEGIN IMMEDIATE');
     try {
-      await migration.up(db, { dataDir, afterCommit });
+      await migration.up(db, { dataDir, afterCommit, startVersion: currentVersion });
       await db.exec(`PRAGMA user_version = ${version + 1}`);
       await db.exec('COMMIT');
     } catch (err) {
@@ -302,6 +306,27 @@ async function addScheduleEntrySource(db) {
 // users and sessions start at 0, so nobody is logged out by the upgrade.
 async function addUserSessionVersion(db) {
   await db.exec('ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0');
+}
+
+// Migration 6: stores are now added in the admin, so new installs shouldn't
+// get the ones migration 2 seeds. If that ran just now (startVersion < 2: a
+// new install, or one from before there were stores) they're removed again.
+// Existing installs keep theirs, and the shopping stores that used to be the
+// default are written to their rules, since the default is now none.
+async function letHouseholdsChooseStores(db, { startVersion }) {
+  if (startVersion < 2) {
+    await db.run('DELETE FROM deal_stores');
+    return;
+  }
+  const row = await db.get("SELECT value_json FROM settings WHERE key = 'rules'");
+  const rules = (row && JSON.parse(row.value_json)) || {};
+  if (Array.isArray(rules.shoppingStores)) return;
+  await db.run(
+    `INSERT INTO settings (key, value_json, updated_at) VALUES ('rules', ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`,
+    JSON.stringify({ ...rules, shoppingStores: ['willys:2120', 'ica:1003733', 'ica:1004224'] }),
+    new Date().toISOString()
+  );
 }
 
 module.exports = { runMigrations, MIGRATIONS };

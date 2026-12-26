@@ -1,0 +1,15 @@
+<%# The ingredients (and offers) of a meal, filled in by public/frontend.js from the meal data. %>
+    <dialog id="ingredientsDialog" class="sheet" aria-labelledby="ingredientsTitle">
+      <p class="meta">Ingredienser</p>
+      <h2 id="ingredientsTitle"></h2>
+      <ul id="ingredientsList" class="sheet-list"></ul>
+      <div id="mealDeals" hidden>
+        <h3>🏷 Erbjudande hos <%= shopping ? shopping.storeName : '' %></h3>
+        <ul id="mealDealsList" class="sheet-deals"></ul>
+      </div>
+      <form method="dialog">
+        <button class="btn">Stäng</button>
+      </form>
+    </dialog>
+
+    <script type="application/json" id="meal-data"><%- JSON.stringify(plannedMeals).replace(/</g, '\\u003c') %></script>

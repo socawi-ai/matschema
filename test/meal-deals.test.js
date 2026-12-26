@@ -39,6 +39,18 @@ test('the deal period runs from Friday (or today, if later) to Sunday two weeks 
   }
 });
 
+test('the deal period follows the shopping day and how long the food lasts', () => {
+  const period = (now, shoppingDay, shoppingCoversDays) => {
+    const { start, end } = dealPeriod(now, { shoppingDay, shoppingCoversDays });
+    return [day(start), day(end)];
+  };
+  const wednesday = new Date(2026, 9, 7, 12); // week of Monday 5/10
+  assert.deepEqual(period(wednesday, 'Fredag', 7), ['2026-10-10', '2026-10-17'], 'Saturday to Friday');
+  assert.deepEqual(period(wednesday, 'Måndag', 7), ['2026-10-7', '2026-10-13'], 'already shopped: from today');
+  assert.deepEqual(period(wednesday, 'Söndag', 7), ['2026-10-12', '2026-10-19'], 'next week, Monday to Sunday');
+  assert.deepEqual(period(wednesday, 'Måndag', 1), ['2026-10-13', '2026-10-14'], 'this period is over: the next one');
+});
+
 // Deals as getDealsForDisplay returns them (everyday category already set).
 const deal = (name, everyday, storeId = 'willys:2120') => ({ name, everyday, storeId });
 

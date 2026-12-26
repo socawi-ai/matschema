@@ -1,0 +1,1773 @@
+{
+ "numFound": 9,
+ "items": [
+  {
+   "gridbox": {
+    "data": {
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcpe7ec4582f64b4e88b60ab4866c4b62f1.png",
+       "accessibility": "Svensk ost, lagrad, krämig och salt, med 31% fetthalt."
+      }
+     ],
+     "regions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "havingVideos": false,
+     "hasColors": false,
+     "multipack": false,
+     "productOrigin": "progress_event",
+     "title": "Präst®",
+     "regionsPrices": {
+      "1": {
+       "currentPrice": {
+        "price": 74.9,
+        "hasVat": true,
+        "endDate": "2026-10-11T21:59:59Z",
+        "hasStar": true,
+        "discount": {
+         "showFrom": false,
+         "showUpTo": false,
+         "deletedPrice": 111.9,
+         "discountText": "-33%",
+         "showDiscount": true,
+         "showPercentage": true,
+         "bargainHintText": "BargainHint_Text",
+         "discountHasStar": false,
+         "hideBargainHint": false,
+         "absoluteDiscount": 37,
+         "bargainHintEnabled": false,
+         "percentageDiscount": 33,
+         "fromRecommendedPrice": false,
+         "fromNormalPriceForLidlPlus": false
+        },
+        "oldPrice": 111.9,
+        "basePrice": {
+         "text": "/kg (ca 720 g)",
+         "prefix": false
+        },
+        "startDate": "2026-09-23T12:04:14.156Z",
+        "priceTheme": "white_red",
+        "currencyCode": "SEK",
+        "currencySymbol": "kr",
+        "endDateExclusive": "2026-10-11T22:00Z",
+        "variantsHaveDifferentPrices": false
+       }
+      }
+     },
+     "highlightedSeals": 0,
+     "isLidlGiftCard": false,
+     "disclaimers": [
+      {
+       "id": "code_11217517_3c951b20",
+       "type": "CODE",
+       "value": "Basic"
+      }
+     ],
+     "havingPrice": true,
+     "seals": [
+      {
+       "image": "https://www.lidl.se/assets/gcp41d4d3e05ef840efb2447b4507332b0b.png",
+       "altText": "Termometerikon som indikerar en medeltemperatur."
+      },
+      {
+       "image": "https://www.lidl.se/assets/gcpe37704aca43549d7bebd303de04181ca.png",
+       "altText": "Blå och gul sigill med texten 'MJÖLK FRÅN SVERIGE'."
+      }
+     ],
+     "price": {
+      "price": 74.9,
+      "hasVat": false,
+      "hasStar": true,
+      "discount": {
+       "showFrom": false,
+       "showUpTo": false,
+       "deletedPrice": 111.9,
+       "showDiscount": true,
+       "showPercentage": true,
+       "bargainHintText": "BargainHint_Text",
+       "discountHasStar": false,
+       "hideBargainHint": false,
+       "absoluteDiscount": 37,
+       "bargainHintEnabled": false,
+       "percentageDiscount": 33,
+       "fromRecommendedPrice": false
+      },
+      "oldPrice": 111.9,
+      "basePrice": {
+       "text": "/kg (ca 720 g)",
+       "prefix": false
+      },
+      "priceTheme": "white_red",
+      "currencyCode": "SEK",
+      "currencySymbol": "kr",
+      "variantsHaveDifferentPrices": false
+     },
+     "havingThreesixty": false,
+     "storeStartDate": 1791410400,
+     "dealOfDay": {
+      "active": false
+     },
+     "isUsedProduct": false,
+     "brand": {
+      "id": "ARLA",
+      "url": "/q/search?q=arla",
+      "name": "Arla",
+      "showBrand": true
+     },
+     "productType": "RETAIL",
+     "nat": "7003340",
+     "image": "https://www.lidl.se/assets/gcpe7ec4582f64b4e88b60ab4866c4b62f1.png",
+     "fullTitle": "Arla Präst®",
+     "productId": 11217517,
+     "canonicalUrl": "/p/arla-prast/p11217517",
+     "renderedTs": 1791503182,
+     "store": true,
+     "flashSales": false,
+     "ians": [
+      "7003340"
+     ],
+     "quickAddToCart": false,
+     "keyfacts": {
+      "title": "Präst®",
+      "fullTitle": "Arla Präst®",
+      "description": "<ul> <li>Max 2 f&ouml;rp./hush&aring;ll</li> </ul>",
+      "moreDetails": "Ytterligare detaljer",
+      "analyticsCategory": "Food",
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Ost, mejeriprodukter och ägg/Ost",
+      "wonCategoryPrimaryPath": "0/17/1739/173912"
+     },
+     "itemId": 11217517,
+     "erpNumber": "11217517",
+     "storeEndDate": 1791755999,
+     "regionsV2": {
+      "1": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": true,
+       "regionName": "Halmstad 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "2": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "3": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "4": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "5": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "6": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "7": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Örebro",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      }
+     },
+     "preventSelling": false,
+     "canonicalPath": "/p/arla-prast/p11217517",
+     "online": false,
+     "timezoneId": "Europe/Stockholm",
+     "ageRestriction": false,
+     "designTheme": "default",
+     "image_V1": {
+      "image": "https://www.lidl.se/assets/gcpe7ec4582f64b4e88b60ab4866c4b62f1.png",
+      "accessibility": "Svensk ost, lagrad, krämig och salt, med 31% fetthalt."
+     },
+     "category": "Food",
+     "imageList": [
+      "https://www.lidl.se/assets/gcpe7ec4582f64b4e88b60ab4866c4b62f1.png"
+     ],
+     "displayFreeDelivery": false,
+     "stockAvailability": {
+      "badgeInfo": {
+       "badges": [
+        {
+         "text": "I butik 08/10 - 11/10",
+         "type": "IN_STORE_PAST_DATE_RANGE"
+        }
+       ]
+      },
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 26/10 - 01/11",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1792969200,
+        "validUntil": 1793573999
+       },
+       {
+        "badges": [
+         {
+          "text": "I butik 21/01 - 24/01",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1800486000,
+        "validUntil": 1800831599
+       },
+       {
+        "badges": [
+         {
+          "text": "I butik 08/10 - 11/10",
+          "type": "IN_STORE_PAST_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1791410400,
+        "validUntil": 1791755999
+       }
+      ],
+      "onlineAvailable": false,
+      "minOrderableQuantity": 1,
+      "availabilityIndicator": 0,
+      "backInStockNotification": false,
+      "backInStockNotificationSoldOut": false
+     },
+     "position": "2.1",
+     "listId": 10103955,
+     "listName": "Superklipp från torsdag",
+     "additionalHighlightProducts": null
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcp20623fe98bee4ac7aa32ca8b7e07fea6.png",
+       "accessibility": "Vita D'Or rapsolja i en 1-litersflaska"
+      }
+     ],
+     "imageList_V2": [
+      {
+       "variants": [
+        {
+         "ratio": "3:4",
+         "sizes": {
+          "smallUrl": "https://www.lidl.se/assets/gcp29c7ea209f3d45369b245d90e2786ff9.png",
+          "mediumUrl": "https://www.lidl.se/assets/gcp57ddbb84d9c84b7293bc73fcbf45a26b.png"
+         }
+        },
+        {
+         "ratio": "4:3",
+         "sizes": {
+          "smallUrl": "https://www.lidl.se/assets/gcp20623fe98bee4ac7aa32ca8b7e07fea6.png",
+          "mediumUrl": "https://www.lidl.se/assets/gcp6c1866596eec4b14963811b4970205d1.png"
+         }
+        }
+       ]
+      }
+     ],
+     "regions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "havingVideos": false,
+     "hasColors": false,
+     "multipack": false,
+     "productOrigin": "progress_event",
+     "title": "Rapsolja",
+     "regionsPrices": {
+      "1": {
+       "currentLidlPlusPrice": {
+        "price": {
+         "price": 17.9,
+         "hasVat": true,
+         "endDate": "2026-10-11T21:59:59Z",
+         "hasStar": true,
+         "discount": {
+          "showFrom": false,
+          "showUpTo": false,
+          "deletedPrice": 23.56,
+          "discountText": "Kupong -24%",
+          "showDiscount": true,
+          "showPercentage": true,
+          "bargainHintText": "BargainHint_Text",
+          "discountHasStar": false,
+          "hideBargainHint": false,
+          "bargainHintEnabled": false,
+          "fromRecommendedPrice": false,
+          "fromNormalPriceForLidlPlus": false
+         },
+         "oldPrice": 23.56,
+         "basePrice": {
+          "prefix": false
+         },
+         "packaging": {
+          "text": "1 l"
+         },
+         "startDate": "2026-09-22T08:57:37.261Z",
+         "priceTheme": "white_red",
+         "currencyCode": "SEK",
+         "currencySymbol": "kr",
+         "endDateExclusive": "2026-10-11T22:00Z",
+         "variantsHaveDifferentPrices": false
+        },
+        "lidlPlusText": "Med Lidl Plus",
+        "highlightText": "Kupong -24%"
+       }
+      }
+     },
+     "highlightedSeals": 0,
+     "isLidlGiftCard": false,
+     "disclaimers": [
+      {
+       "id": "code_11151582_e8936cc2",
+       "type": "CODE",
+       "value": "Basic"
+      }
+     ],
+     "havingPrice": true,
+     "price": {
+      "hasVat": false,
+      "hasStar": true,
+      "currencyCode": "SEK",
+      "currencySymbol": "kr",
+      "variantsHaveDifferentPrices": false
+     },
+     "havingThreesixty": false,
+     "lidlPlus": [
+      {
+       "price": {
+        "price": 17.9,
+        "hasVat": false,
+        "hasStar": true,
+        "discount": {
+         "showFrom": false,
+         "showUpTo": false,
+         "showDiscount": false,
+         "showPercentage": false,
+         "discountHasStar": false,
+         "fromRecommendedPrice": false,
+         "fromNormalPriceForLidlPlus": false
+        },
+        "basePrice": {
+         "prefix": false
+        },
+        "packaging": {
+         "text": "1 l"
+        },
+        "priceTheme": "red_yellow"
+       },
+       "lidlPlusText": "Med Lidl Plus",
+       "highlightText": "Kupong -24%"
+      }
+     ],
+     "storeStartDate": 1791410400,
+     "dealOfDay": {
+      "active": false
+     },
+     "isUsedProduct": false,
+     "brand": {
+      "id": "VITD",
+      "url": "/q/search?q=vita+d%27or",
+      "name": "VITA D'OR",
+      "showBrand": true
+     },
+     "productType": "RETAIL",
+     "nat": "0099000",
+     "image": "https://www.lidl.se/assets/gcp20623fe98bee4ac7aa32ca8b7e07fea6.png",
+     "fullTitle": "VITA D'OR Rapsolja",
+     "productId": 11151582,
+     "canonicalUrl": "/p/vita-d-or-rapsolja/p11151582",
+     "renderedTs": 1791551557,
+     "store": true,
+     "flashSales": false,
+     "ians": [
+      "99000"
+     ],
+     "quickAddToCart": false,
+     "keyfacts": {
+      "title": "Rapsolja",
+      "fullTitle": "VITA D'OR Rapsolja",
+      "description": "<ul> <li>Max 3&nbsp;f&ouml;rp./hush&aring;ll</li> </ul>",
+      "moreDetails": "Ytterligare detaljer",
+      "analyticsCategory": "Food",
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Oljor, kryddor och såser/Oljor och fetter",
+      "wonCategoryPrimaryPath": "0/17/1742/174210"
+     },
+     "itemId": 11151582,
+     "erpNumber": "11151582",
+     "storeEndDate": 1791755999,
+     "regionsV2": {
+      "1": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": true,
+       "regionName": "Halmstad 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "2": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "3": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "4": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "5": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "6": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "7": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Örebro",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      }
+     },
+     "preventSelling": false,
+     "canonicalPath": "/p/vita-d-or-rapsolja/p11151582",
+     "online": false,
+     "timezoneId": "Europe/Stockholm",
+     "ageRestriction": false,
+     "designTheme": "default",
+     "image_V1": {
+      "image": "https://www.lidl.se/assets/gcp20623fe98bee4ac7aa32ca8b7e07fea6.png",
+      "accessibility": "Vita D'Or rapsolja i en 1-litersflaska"
+     },
+     "category": "Food",
+     "imageList": [
+      "https://www.lidl.se/assets/gcp20623fe98bee4ac7aa32ca8b7e07fea6.png"
+     ],
+     "displayFreeDelivery": false,
+     "stockAvailability": {
+      "badgeInfo": {
+       "badges": [
+        {
+         "text": "I butik 08/10 - 11/10",
+         "type": "IN_STORE_PAST_DATE_RANGE"
+        }
+       ]
+      },
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 08/10 - 11/10",
+          "type": "IN_STORE_PAST_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1791410400,
+        "validUntil": 1791755999
+       },
+       {
+        "badges": [
+         {
+          "text": "I butik 16/11 - 22/11",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1794783600,
+        "validUntil": 1795388399
+       },
+       {
+        "badges": [
+         {
+          "text": "I butik 30/12 - 03/01",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1798585200,
+        "validUntil": 1799017199
+       }
+      ],
+      "onlineAvailable": false,
+      "minOrderableQuantity": 1,
+      "availabilityIndicator": 0,
+      "backInStockNotification": false,
+      "backInStockNotificationSoldOut": false
+     },
+     "position": "2.9",
+     "listId": 10103955,
+     "listName": "Superklipp från torsdag",
+     "additionalHighlightProducts": null
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcp4d1502a43f364117b7fc3ca9b7840dd8.png",
+       "accessibility": "Tronic keramisk väggvärmefläkt med fjärrkontroll"
+      }
+     ],
+     "regions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "havingVideos": false,
+     "hasColors": false,
+     "multipack": false,
+     "productOrigin": "progress_event",
+     "title": "Väggmonterad värmefläkt",
+     "regionsPrices": {
+      "1": {
+       "currentPrice": {
+        "price": 399,
+        "hasVat": true,
+        "endDate": "2026-10-11T21:59:59Z",
+        "hasStar": true,
+        "discount": {
+         "showFrom": false,
+         "showUpTo": false,
+         "discountText": "Superpris",
+         "showDiscount": false,
+         "showPercentage": false,
+         "discountHasStar": false,
+         "fromRecommendedPrice": false,
+         "fromNormalPriceForLidlPlus": false
+        },
+        "basePrice": {
+         "prefix": false
+        },
+        "startDate": "2026-09-21T13:26:05.226Z",
+        "priceTheme": "white_red",
+        "currencyCode": "SEK",
+        "currencySymbol": "kr",
+        "endDateExclusive": "2026-10-11T22:00Z",
+        "variantsHaveDifferentPrices": false
+       }
+      }
+     },
+     "highlightedSeals": 1,
+     "isLidlGiftCard": false,
+     "disclaimers": [
+      {
+       "id": "code_11111771_231b053b",
+       "type": "CODE",
+       "value": "Basic"
+      }
+     ],
+     "havingPrice": true,
+     "price": {
+      "price": 399,
+      "hasVat": false,
+      "hasStar": true,
+      "priceTheme": "white_red",
+      "currencyCode": "SEK",
+      "currencySymbol": "kr",
+      "variantsHaveDifferentPrices": false
+     },
+     "havingThreesixty": false,
+     "storeStartDate": 1791410400,
+     "dealOfDay": {
+      "active": false
+     },
+     "isUsedProduct": false,
+     "brand": {
+      "url": "/q/search?q=tronic",
+      "name": "TRONIC",
+      "showBrand": true
+     },
+     "productType": "RETAIL_HEAD",
+     "nat": "0521074",
+     "image": "https://www.lidl.se/assets/gcp4d1502a43f364117b7fc3ca9b7840dd8.png",
+     "fullTitle": "Tronic Väggmonterad värmefläkt",
+     "productId": 11111771,
+     "canonicalUrl": "/p/tronic-vaggmonterad-varmeflakt/p11111771",
+     "renderedTs": 1791503140,
+     "store": true,
+     "flashSales": false,
+     "ians": [
+      "521074"
+     ],
+     "quickAddToCart": false,
+     "keyfacts": {
+      "title": "Väggmonterad värmefläkt",
+      "fullTitle": "Tronic Väggmonterad värmefläkt",
+      "description": "<ul><li>2 värmenivåer: 1150/2000 W</li><li>Justerbar temperaturinställning (18–45 °C)</li><li>Kabellängd: 180 cm</li><li>Inkl. fjärrkontroll och batteri</li><li>(B x H x D): 50 x 17 x 11 cm</li></ul>",
+      "moreDetails": "Ytterligare detaljer",
+      "analyticsCategory": "NonFood",
+      "wonCategoryPrimary": "Världar i nöd/Boende & inredning/Värme och kyla",
+      "wonCategoryPrimaryPath": "0/14/1423"
+     },
+     "itemId": 11111771,
+     "erpNumber": "11111771",
+     "storeEndDate": 1791755999,
+     "regionsV2": {
+      "1": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": true,
+       "regionName": "Halmstad 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "2": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "3": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "4": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "5": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "6": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "7": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Örebro",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      }
+     },
+     "preventSelling": false,
+     "canonicalPath": "/p/tronic-vaggmonterad-varmeflakt/p11111771",
+     "online": false,
+     "timezoneId": "Europe/Stockholm",
+     "ageRestriction": false,
+     "designTheme": "default",
+     "image_V1": {
+      "image": "https://www.lidl.se/assets/gcp4d1502a43f364117b7fc3ca9b7840dd8.png",
+      "accessibility": "Tronic keramisk väggvärmefläkt med fjärrkontroll"
+     },
+     "category": "NonFood",
+     "imageList": [
+      "https://www.lidl.se/assets/gcp4d1502a43f364117b7fc3ca9b7840dd8.png"
+     ],
+     "displayFreeDelivery": false,
+     "stockAvailability": {
+      "badgeInfo": {
+       "badges": [
+        {
+         "text": "I butik 08/10 - 11/10",
+         "type": "IN_STORE_PAST_DATE_RANGE"
+        }
+       ]
+      },
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 08/10 - 11/10",
+          "type": "IN_STORE_PAST_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1791410400,
+        "validUntil": 1791755999
+       }
+      ],
+      "onlineAvailable": false,
+      "minOrderableQuantity": 0,
+      "availabilityIndicator": 0,
+      "backInStockNotification": false,
+      "backInStockNotificationSoldOut": false
+     },
+     "position": "2.13",
+     "listId": 10103955,
+     "listName": "Superklipp från torsdag",
+     "additionalHighlightProducts": null
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcp3de58530c93f4824a9a5580ad593a23f.png",
+       "accessibility": "Matriket mild svensk lätt yoghurt vanilj, 1000 g och 0,5 % fett"
+      }
+     ],
+     "regions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "havingVideos": false,
+     "hasColors": false,
+     "multipack": false,
+     "productOrigin": "progress_event",
+     "title": "Mild lättyoghurt vanilj",
+     "regionsPrices": {
+      "1": {
+       "currentPrice": {
+        "price": 13.43,
+        "hasVat": true,
+        "endDate": "2026-10-11T21:59:59Z",
+        "hasStar": true,
+        "discount": {
+         "showFrom": false,
+         "showUpTo": false,
+         "deletedPrice": 17.9,
+         "discountText": "-25%",
+         "showDiscount": true,
+         "showPercentage": true,
+         "bargainHintText": "BargainHint_Text",
+         "discountHasStar": false,
+         "hideBargainHint": false,
+         "absoluteDiscount": 4.47,
+         "bargainHintEnabled": false,
+         "percentageDiscount": 24,
+         "fromRecommendedPrice": false,
+         "fromNormalPriceForLidlPlus": false
+        },
+        "oldPrice": 17.9,
+        "basePrice": {
+         "prefix": false
+        },
+        "packaging": {
+         "text": "1 kg"
+        },
+        "startDate": "2026-09-22T08:14:53.910Z",
+        "priceTheme": "white_red",
+        "currencyCode": "SEK",
+        "currencySymbol": "kr",
+        "endDateExclusive": "2026-10-11T22:00Z",
+        "variantsHaveDifferentPrices": false
+       }
+      }
+     },
+     "highlightedSeals": 0,
+     "isLidlGiftCard": false,
+     "disclaimers": [
+      {
+       "id": "code_11215200_8c316b05",
+       "type": "CODE",
+       "value": "Basic"
+      }
+     ],
+     "havingPrice": true,
+     "seals": [
+      {
+       "image": "https://www.lidl.se/assets/gcp41d4d3e05ef840efb2447b4507332b0b.png",
+       "altText": "Termometerikon som indikerar en medeltemperatur."
+      },
+      {
+       "image": "https://www.lidl.se/assets/gcpe37704aca43549d7bebd303de04181ca.png",
+       "altText": "Blå och gul sigill med texten 'MJÖLK FRÅN SVERIGE'."
+      }
+     ],
+     "price": {
+      "price": 13.43,
+      "hasVat": false,
+      "hasStar": true,
+      "discount": {
+       "showFrom": false,
+       "showUpTo": false,
+       "deletedPrice": 17.9,
+       "showDiscount": true,
+       "showPercentage": true,
+       "bargainHintText": "BargainHint_Text",
+       "discountHasStar": false,
+       "hideBargainHint": false,
+       "absoluteDiscount": 4.47,
+       "bargainHintEnabled": false,
+       "percentageDiscount": 24,
+       "fromRecommendedPrice": false
+      },
+      "oldPrice": 17.9,
+      "packaging": {
+       "text": "1 kg"
+      },
+      "priceTheme": "white_red",
+      "currencyCode": "SEK",
+      "currencySymbol": "kr",
+      "variantsHaveDifferentPrices": false
+     },
+     "havingThreesixty": false,
+     "storeStartDate": 1791410400,
+     "dealOfDay": {
+      "active": false
+     },
+     "isUsedProduct": false,
+     "brand": {
+      "url": "/q/search?q=matriket",
+      "name": "MATRIKET",
+      "showBrand": true
+     },
+     "productType": "RETAIL",
+     "nat": "0089742",
+     "image": "https://www.lidl.se/assets/gcp3de58530c93f4824a9a5580ad593a23f.png",
+     "fullTitle": "MATRIKET Mild lättyoghurt vanilj",
+     "productId": 11215200,
+     "canonicalUrl": "/p/matriket-mild-lattyoghurt-vanilj/p11215200",
+     "renderedTs": 1791502968,
+     "store": true,
+     "flashSales": false,
+     "ians": [
+      "7000321"
+     ],
+     "quickAddToCart": false,
+     "keyfacts": {
+      "title": "Mild lättyoghurt vanilj",
+      "fullTitle": "MATRIKET Mild lättyoghurt vanilj",
+      "description": "<ul> <li>Max 3 f&ouml;rp./hush&aring;ll</li> </ul>",
+      "moreDetails": "Ytterligare detaljer",
+      "analyticsCategory": "Food",
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Ost, mejeriprodukter och ägg/Yoghurt",
+      "wonCategoryPrimaryPath": "0/17/1739/173911"
+     },
+     "itemId": 11215200,
+     "erpNumber": "11215200",
+     "storeEndDate": 1791755999,
+     "regionsV2": {
+      "1": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": true,
+       "regionName": "Halmstad 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "2": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "3": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "4": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "5": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "6": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "7": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Örebro",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      }
+     },
+     "preventSelling": false,
+     "canonicalPath": "/p/matriket-mild-lattyoghurt-vanilj/p11215200",
+     "online": false,
+     "timezoneId": "Europe/Stockholm",
+     "ageRestriction": false,
+     "designTheme": "default",
+     "image_V1": {
+      "image": "https://www.lidl.se/assets/gcp3de58530c93f4824a9a5580ad593a23f.png",
+      "accessibility": "Matriket mild svensk lätt yoghurt vanilj, 1000 g och 0,5 % fett"
+     },
+     "category": "Food",
+     "imageList": [
+      "https://www.lidl.se/assets/gcp3de58530c93f4824a9a5580ad593a23f.png"
+     ],
+     "displayFreeDelivery": false,
+     "stockAvailability": {
+      "badgeInfo": {
+       "badges": [
+        {
+         "text": "I butik 08/10 - 11/10",
+         "type": "IN_STORE_PAST_DATE_RANGE"
+        }
+       ]
+      },
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 02/11 - 08/11",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1793574000,
+        "validUntil": 1794178799
+       },
+       {
+        "badges": [
+         {
+          "text": "I butik 08/10 - 11/10",
+          "type": "IN_STORE_PAST_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1791410400,
+        "validUntil": 1791755999
+       }
+      ],
+      "onlineAvailable": false,
+      "minOrderableQuantity": 1,
+      "availabilityIndicator": 0,
+      "backInStockNotification": false,
+      "backInStockNotificationSoldOut": false
+     },
+     "position": "2.3",
+     "listId": 10103955,
+     "listName": "Superklipp från torsdag",
+     "additionalHighlightProducts": null
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcpf4207b9c9a2a481696a0f6be1c179c9e.png",
+       "accessibility": "En klase färska gula bananer"
+      }
+     ],
+     "regions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "havingVideos": false,
+     "hasColors": false,
+     "multipack": false,
+     "productOrigin": "progress_event",
+     "title": "Bananer",
+     "regionsPrices": {
+      "1": {
+       "currentLidlPlusPrice": {
+        "price": {
+         "price": 14.9,
+         "hasVat": true,
+         "endDate": "2026-10-18T21:59:59Z",
+         "hasStar": true,
+         "discount": {
+          "showFrom": false,
+          "showUpTo": false,
+          "deletedPrice": 18.9,
+          "discountText": "-20%",
+          "showDiscount": true,
+          "showPercentage": true,
+          "bargainHintText": "BargainHint_Text",
+          "discountHasStar": false,
+          "hideBargainHint": false,
+          "bargainHintEnabled": false,
+          "fromRecommendedPrice": false,
+          "fromNormalPriceForLidlPlus": false
+         },
+         "oldPrice": 18.9,
+         "basePrice": {
+          "text": "/kg",
+          "prefix": false
+         },
+         "startDate": "2026-09-28T13:35:54.953Z",
+         "priceTheme": "white_red",
+         "currencyCode": "SEK",
+         "currencySymbol": "kr",
+         "endDateExclusive": "2026-10-18T22:00Z",
+         "variantsHaveDifferentPrices": false
+        },
+        "lidlPlusText": "Med Lidl Plus",
+        "highlightText": "-20%"
+       }
+      }
+     },
+     "highlightedSeals": 0,
+     "isLidlGiftCard": false,
+     "disclaimers": [
+      {
+       "id": "code_11150766_33f6e21c",
+       "type": "CODE",
+       "value": "Basic"
+      }
+     ],
+     "havingPrice": true,
+     "seals": [
+      {
+       "image": "https://www.lidl.se/assets/gcp1f9ad6e0eb454b59bd020f69d69703aa.png",
+       "altText": "Sigill med groda och text: RAINFOREST ALLIANCE PEOPLE & NATURE."
+      }
+     ],
+     "price": {
+      "hasVat": false,
+      "hasStar": true,
+      "currencyCode": "SEK",
+      "currencySymbol": "kr",
+      "variantsHaveDifferentPrices": false
+     },
+     "havingThreesixty": false,
+     "lidlPlus": [
+      {
+       "price": {
+        "price": 14.9,
+        "hasVat": false,
+        "hasStar": true,
+        "discount": {
+         "showFrom": false,
+         "showUpTo": false,
+         "showDiscount": false,
+         "showPercentage": false,
+         "discountHasStar": false,
+         "fromRecommendedPrice": false,
+         "fromNormalPriceForLidlPlus": false
+        },
+        "basePrice": {
+         "text": "/kg",
+         "prefix": false
+        },
+        "priceTheme": "red_yellow"
+       },
+       "lidlPlusText": "Med Lidl Plus",
+       "highlightText": "-20%"
+      }
+     ],
+     "storeStartDate": 1791756000,
+     "dealOfDay": {
+      "active": false
+     },
+     "isUsedProduct": false,
+     "productType": "RETAIL",
+     "nat": "0080000",
+     "image": "https://www.lidl.se/assets/gcpf4207b9c9a2a481696a0f6be1c179c9e.png",
+     "fullTitle": "Bananer",
+     "productId": 11150766,
+     "canonicalUrl": "/p/bananer/p11150766",
+     "renderedTs": 1791370628,
+     "store": false,
+     "flashSales": false,
+     "ians": [
+      "80000"
+     ],
+     "quickAddToCart": false,
+     "keyfacts": {
+      "title": "Bananer",
+      "fullTitle": "Bananer",
+      "description": "<ul> <li>Ursprung: se i butik</li> <li>L&ouml;svikt</li> </ul>",
+      "moreDetails": "Ytterligare detaljer",
+      "analyticsCategory": "Food",
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Frukt & grönsaker/Frukt",
+      "wonCategoryPrimaryPath": "0/17/1710/171010"
+     },
+     "itemId": 11150766,
+     "erpNumber": "11150766",
+     "storeEndDate": 1792360799,
+     "regionsV2": {
+      "1": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": true,
+       "regionName": "Halmstad 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "2": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "3": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "4": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "5": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "6": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "7": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Örebro",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      }
+     },
+     "preventSelling": false,
+     "canonicalPath": "/p/bananer/p11150766",
+     "online": false,
+     "timezoneId": "Europe/Stockholm",
+     "ageRestriction": false,
+     "designTheme": "default",
+     "image_V1": {
+      "image": "https://www.lidl.se/assets/gcpf4207b9c9a2a481696a0f6be1c179c9e.png",
+      "accessibility": "En klase färska gula bananer"
+     },
+     "category": "Food",
+     "imageList": [
+      "https://www.lidl.se/assets/gcpf4207b9c9a2a481696a0f6be1c179c9e.png"
+     ],
+     "displayFreeDelivery": false,
+     "stockAvailability": {
+      "badgeInfo": {
+       "badges": [
+        {
+         "text": "I butik 12/10 - 18/10",
+         "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+        }
+       ]
+      },
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 12/10 - 18/10",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1791756000,
+        "validUntil": 1792360799
+       }
+      ],
+      "onlineAvailable": false,
+      "minOrderableQuantity": 1,
+      "availabilityIndicator": 0,
+      "backInStockNotification": false,
+      "backInStockNotificationSoldOut": false
+     },
+     "position": "2.1",
+     "listId": 10104395,
+     "listName": "Veckans frukt & grönt",
+     "additionalHighlightProducts": null
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcpa5805943e04c4a198ed99fb013ffb52b.png",
+       "accessibility": "Färska gurkor: en hel, en halverad och tre skivor mot svart bakgrund."
+      }
+     ],
+     "imageList_V2": [
+      {
+       "variants": [
+        {
+         "ratio": "3:4",
+         "sizes": {
+          "smallUrl": "https://www.lidl.se/assets/gcp64874843967542f48be2a59a58c7bc22.png",
+          "mediumUrl": "https://www.lidl.se/assets/gcpd038440f03dc4779954cbbeb848e9197.png"
+         }
+        },
+        {
+         "ratio": "4:3",
+         "sizes": {
+          "smallUrl": "https://www.lidl.se/assets/gcpa5805943e04c4a198ed99fb013ffb52b.png",
+          "mediumUrl": "https://www.lidl.se/assets/gcp803a329f5ebb464dbce7e64f50d32777.png"
+         }
+        }
+       ]
+      }
+     ],
+     "regions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "havingVideos": false,
+     "hasColors": false,
+     "multipack": false,
+     "productOrigin": "progress_event",
+     "title": "Gurka",
+     "regionsPrices": {
+      "1": {
+       "currentLidlPlusPrice": {
+        "price": {
+         "price": 8.9,
+         "hasVat": true,
+         "endDate": "2026-10-11T21:59:59Z",
+         "hasStar": true,
+         "discount": {
+          "showFrom": false,
+          "showUpTo": false,
+          "deletedPrice": 14.9,
+          "discountText": "-40%",
+          "showDiscount": true,
+          "showPercentage": true,
+          "bargainHintText": "BargainHint_Text",
+          "discountHasStar": false,
+          "hideBargainHint": false,
+          "bargainHintEnabled": false,
+          "fromRecommendedPrice": false,
+          "fromNormalPriceForLidlPlus": false
+         },
+         "oldPrice": 14.9,
+         "basePrice": {
+          "text": "/st",
+          "prefix": false
+         },
+         "startDate": "2026-10-05T13:47:54.905Z",
+         "priceTheme": "white_red",
+         "currencyCode": "SEK",
+         "currencySymbol": "kr",
+         "endDateExclusive": "2026-10-11T22:00Z",
+         "variantsHaveDifferentPrices": false
+        },
+        "lidlPlusText": "Med Lidl Plus",
+        "highlightText": "-40%"
+       }
+      }
+     },
+     "highlightedSeals": 0,
+     "isLidlGiftCard": false,
+     "disclaimers": [
+      {
+       "id": "code_11151055_a5c93a31",
+       "type": "CODE",
+       "value": "Basic"
+      }
+     ],
+     "havingPrice": true,
+     "price": {
+      "hasVat": false,
+      "hasStar": true,
+      "currencyCode": "SEK",
+      "currencySymbol": "kr",
+      "variantsHaveDifferentPrices": false
+     },
+     "havingThreesixty": false,
+     "lidlPlus": [
+      {
+       "price": {
+        "price": 8.9,
+        "hasVat": false,
+        "hasStar": true,
+        "discount": {
+         "showFrom": false,
+         "showUpTo": false,
+         "showDiscount": false,
+         "showPercentage": false,
+         "discountHasStar": false,
+         "fromRecommendedPrice": false,
+         "fromNormalPriceForLidlPlus": false
+        },
+        "basePrice": {
+         "text": "/st",
+         "prefix": false
+        },
+        "priceTheme": "red_yellow"
+       },
+       "lidlPlusText": "Med Lidl Plus",
+       "highlightText": "-40%"
+      }
+     ],
+     "storeStartDate": 1790546400,
+     "dealOfDay": {
+      "active": false
+     },
+     "isUsedProduct": false,
+     "brand": {
+      "url": "/q/search?q=ryneczek+lidla",
+      "name": "RYNECZEK LIDLA",
+      "showBrand": true
+     },
+     "productType": "RETAIL",
+     "nat": "0082231",
+     "image": "https://www.lidl.se/assets/gcpa5805943e04c4a198ed99fb013ffb52b.png",
+     "fullTitle": "RYNECZEK LIDLA Gurka",
+     "productId": 11151055,
+     "canonicalUrl": "/p/ryneczek-lidla-gurka/p11151055",
+     "renderedTs": 1791529555,
+     "store": true,
+     "flashSales": false,
+     "ians": [
+      "82231"
+     ],
+     "quickAddToCart": false,
+     "keyfacts": {
+      "title": "Gurka",
+      "fullTitle": "RYNECZEK LIDLA Gurka",
+      "description": "<ul> <li>Ursprung: Spanien</li> <li>Styckpris</li> </ul>",
+      "moreDetails": "Ytterligare detaljer",
+      "analyticsCategory": "Food",
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Frukt & grönsaker/Grönsaker",
+      "wonCategoryPrimaryPath": "0/17/1710/171011"
+     },
+     "itemId": 11151055,
+     "erpNumber": "11151055",
+     "storeEndDate": 1791755999,
+     "regionsV2": {
+      "1": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": true,
+       "regionName": "Halmstad 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "2": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "3": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Halmstad 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "4": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 1",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "5": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 2",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "6": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Rosersberg 3",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      },
+      "7": {
+       "hasVat": false,
+       "status": "ONLINE",
+       "isDefault": false,
+       "regionName": "Örebro",
+       "regionPriceId": "1",
+       "priceHasZeroVat": false
+      }
+     },
+     "preventSelling": false,
+     "canonicalPath": "/p/ryneczek-lidla-gurka/p11151055",
+     "online": false,
+     "timezoneId": "Europe/Stockholm",
+     "ageRestriction": false,
+     "designTheme": "default",
+     "image_V1": {
+      "image": "https://www.lidl.se/assets/gcpa5805943e04c4a198ed99fb013ffb52b.png",
+      "accessibility": "Färska gurkor: en hel, en halverad och tre skivor mot svart bakgrund."
+     },
+     "category": "Food",
+     "imageList": [
+      "https://www.lidl.se/assets/gcpa5805943e04c4a198ed99fb013ffb52b.png"
+     ],
+     "displayFreeDelivery": false,
+     "stockAvailability": {
+      "badgeInfo": {
+       "badges": [
+        {
+         "text": "I butik 28/09 - 11/10",
+         "type": "IN_STORE_PAST_DATE_RANGE"
+        }
+       ]
+      },
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 19/10 - 25/10",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1792360800,
+        "validUntil": 1792965599
+       },
+       {
+        "badges": [
+         {
+          "text": "I butik 28/09 - 11/10",
+          "type": "IN_STORE_PAST_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1790546400,
+        "validUntil": 1791755999
+       }
+      ],
+      "onlineAvailable": false,
+      "minOrderableQuantity": 1,
+      "availabilityIndicator": 0,
+      "backInStockNotification": false,
+      "backInStockNotificationSoldOut": false
+     },
+     "position": "2.1",
+     "listId": 10103949,
+     "listName": "Veckans frukt & grönt",
+     "additionalHighlightProducts": null
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "productId": 11000901,
+     "category": "Food",
+     "fullTitle": "TRATTORIA ALFREDO Stenugnspizza salami",
+     "brand": {
+      "name": "TRATTORIA ALFREDO"
+     },
+     "canonicalUrl": "/p/trattoria-alfredo-stenugnspizza-salami/p11000901",
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcp7ceda0ac84824a0eab7fc58b25359a8f.png"
+      }
+     ],
+     "keyfacts": {
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Djupfryst mat (Djupfryst mat)/Fryst pizza & snacks"
+     },
+     "regionsPrices": {
+      "1": {
+       "currentPrice": {
+        "basePrice": {
+         "prefix": false,
+         "text": "47,07 kr/kg"
+        },
+        "currencyCode": "SEK",
+        "currencyCodeSecond": "",
+        "currencySymbol": "kr",
+        "currencySymbolSecond": "",
+        "endDate": "2027-01-03T22:59:59Z",
+        "endDateExclusive": "2027-01-03T23:00Z",
+        "hasStar": true,
+        "hasVat": true,
+        "packaging": {
+         "text": "4x 350 g"
+        },
+        "price": 65.9,
+        "priceTheme": "white_red",
+        "specialTaxes": [],
+        "startDate": "2026-12-20T23:00Z",
+        "superscript": "",
+        "variantsHaveDifferentPrices": false
+       },
+       "futureLidlPlusPrices": []
+      }
+     },
+     "price": {
+      "packaging": {
+       "text": "4x 350 g"
+      }
+     },
+     "stockAvailability": {
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 30/12 - 03/01",
+          "type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1798585200,
+        "validUntil": 1799017199
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "productId": 11002848,
+     "category": "Food",
+     "fullTitle": "DELUXE Cantuccini",
+     "brand": {
+      "name": "DELUXE"
+     },
+     "canonicalUrl": "/p/deluxe-cantuccini/p11002848",
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcpc2ae3c052217460ca95ae5989ad87d20.png"
+      }
+     ],
+     "keyfacts": {
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Godis & snacks/Kakor & bakverk"
+     },
+     "regionsPrices": {
+      "1": {
+       "currentPrice": {
+        "basePrice": {
+         "prefix": false,
+         "text": "164,50 kr/kg"
+        },
+        "currencyCode": "SEK",
+        "currencyCodeSecond": "",
+        "currencySymbol": "kr",
+        "currencySymbolSecond": "",
+        "endDate": "2026-12-27T22:59:59Z",
+        "endDateExclusive": "2026-12-27T23:00Z",
+        "hasStar": true,
+        "hasVat": true,
+        "packaging": {
+         "text": "200 g"
+        },
+        "price": 32.9,
+        "priceTheme": "white_red",
+        "specialTaxes": [],
+        "startDate": "2026-12-10T10:16:19.783Z",
+        "superscript": "",
+        "variantsHaveDifferentPrices": false
+       },
+       "futureLidlPlusPrices": []
+      }
+     },
+     "price": {
+      "packaging": {
+       "text": "200 g"
+      }
+     },
+     "stockAvailability": {
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 21/12 - 27/12",
+          "type": "IN_STORE_PAST_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1797807600,
+        "validUntil": 1798412399
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "gridbox": {
+    "data": {
+     "productId": 11002160,
+     "category": "P+F",
+     "fullTitle": "Brudorkidé ”Royal” i keramikkruka",
+     "canonicalUrl": "/p/brudorkide-royal-i-keramikkruka/p11002160",
+     "imageList_V1": [
+      {
+       "image": "https://www.lidl.se/assets/gcp0dfa2ed60689493186f31ca65e3f6d0d.png"
+      }
+     ],
+     "keyfacts": {
+      "wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Blommor & växter/Blommor & växter"
+     },
+     "regionsPrices": {
+      "1": {
+       "currentPrice": {
+        "basePrice": {
+         "prefix": false
+        },
+        "currencyCode": "SEK",
+        "currencyCodeSecond": "",
+        "currencySymbol": "kr",
+        "currencySymbolSecond": "",
+        "discount": {
+         "discountHasStar": false,
+         "discountText": "Se priset!",
+         "fromNormalPriceForLidlPlus": false,
+         "fromRecommendedPrice": false,
+         "showDiscount": false,
+         "showFrom": false,
+         "showPercentage": false,
+         "showUpTo": false
+        },
+        "endDate": "2026-12-27T22:59:59Z",
+        "endDateExclusive": "2026-12-27T23:00Z",
+        "hasStar": true,
+        "hasVat": true,
+        "price": 199,
+        "priceTheme": "white_red",
+        "specialTaxes": [],
+        "startDate": "2026-12-08T08:01:51.811Z",
+        "superscript": "",
+        "variantsHaveDifferentPrices": false
+       },
+       "futureLidlPlusPrices": []
+      }
+     },
+     "price": {},
+     "stockAvailability": {
+      "badgeInfoV2": [
+       {
+        "badges": [
+         {
+          "text": "I butik 21/12 - 27/12",
+          "type": "IN_STORE_TODAY_DATE_RANGE"
+         }
+        ],
+        "validFrom": 1797807600,
+        "validUntil": 1798412399
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

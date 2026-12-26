@@ -1,0 +1,29 @@
+<%# The admin's menu: at the left, on phones along the bottom. The items switch between the panels (see the script in backend.ejs). %>
+<% const items = [
+  ['schema', 'Schema'],
+  ['maltider', 'Måltider'],
+  ['erbjudanden', 'Erbjudanden'],
+  ['installningar', 'Inställningar', 'Inställn.'],
+  ['konto', 'Konto']
+]; %>
+<div class="admin-side">
+  <h1>Matschema <span class="admin-label">· Admin</span></h1>
+
+  <nav class="admin-tabs" role="tablist" aria-label="Admin">
+    <% items.forEach(function([id, label, short]) { %>
+      <button type="button" class="admin-tab" role="tab" data-tab="<%= id %>" id="menu-<%= id %>" aria-controls="tab-<%= id %>" aria-label="<%= label %>"<%- id === 'erbjudanden' && !hasStores ? ' hidden' : '' %>>
+        <%- include('admin-icon', { name: id }) %>
+        <span class="tab-long"><%= label %></span><span class="tab-short"><%= short || label %></span>
+      </button>
+    <% }) %>
+  </nav>
+
+  <div class="admin-tools">
+    <a class="admin-tool" href="/frontend" target="_blank" rel="noopener" title="Visa schemat"><%- include('admin-icon', { name: 'visa' }) %><span>Visa schemat</span></a>
+    <%- include('theme-toggle') %>
+    <form method="post" action="/auth/logout">
+      <button type="submit" class="admin-tool" title="Logga ut"><%- include('admin-icon', { name: 'logga-ut' }) %><span>Logga ut</span></button>
+    </form>
+    <p class="admin-user">Inloggad som <strong id="current-username"><%= currentUser ? (currentUser.username || currentUser.email) : 'okänd' %></strong></p>
+  </div>
+</div>

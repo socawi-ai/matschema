@@ -1,0 +1,3 @@
+<%# A planned meal's name (`entry`): a button for the ingredients when there are any. %>
+<% const empty = !entry.mealId && (entry.mealName === 'Rester' || entry.mealName === 'Ej schemalagd ännu'); %>
+<% if (entry.hasIngredients) { %><button type="button" class="meal" data-meal-id="<%= entry.mealId %>"><%= entry.mealName %></button><% } else { %><span class="meal<%= empty ? ' is-placeholder' : '' %>"><%= entry.mealName %></span><% } %>

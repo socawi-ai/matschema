@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Matschema is a self-hosted dinner planner: a meal library, rule-based 3-week schedules, and grocery offers scraped from Willys, ICA, Coop and Lidl to plan around what's on sale. Node.js 22+, Express 5, EJS, SQLite; CommonJS throughout. It ships as one Docker image (`ghcr.io/socawi-ai/matschema`). README.md is the user manual and documents the intended behavior in detail; feature changes usually update it too.
+Matschema is a self-hosted dinner planner: a meal library, rule-based 3-week schedules, and grocery offers scraped from Willys, ICA, Coop and Lidl to plan around what's on sale. Node.js 22+, Express 5, EJS, SQLite; CommonJS throughout. It ships as one Docker image (`ghcr.io/socawi-ai/matschema`). README.md is a short guide to installing and using it: update it when a change affects that, but keep it short. Details of how things work belong here or in code comments.
 
 ## Commands
 
@@ -33,14 +33,16 @@ There is no build step, bundler, linter or formatter. `.env` in the repo root is
 
 **Deals**:
 - `src/deals/sources/<chain>.js` each export `fetchDeals(store)` returning a normalized offer shape (`name`, `dealText`, `price`, `validFrom`/`validTo`, `memberOnly`, …). They scrape the chains' own websites/endpoints; there's no official API.
-- Tests parse trimmed real responses saved in `test/fixtures/deals/`, never the network. When a chain changes its site, update the parser and refresh the fixture.
+- Each source also exports `fetchStores()`, the chain's stores as `{ id: '<chain>:<number>', externalId, name, address, city }`. `src/deals/stores.js` searches those lists and adds/removes the household's stores (`deal_stores`). New installs have none (migration 6 removes the ones migration 2 seeds), and the admin hides everything about offers while `hasStores` is false.
+- Tests parse trimmed real responses saved in `test/fixtures/deals/` and `test/fixtures/stores/`, never the network. When a chain changes its site, update the parser and refresh the fixture.
 - `refreshDeals()` fetches enabled stores one after another, with only one run at a time.
 - `src/deals/categories.js` sorts offers into everyday categories by product-name keywords. Rules are checked in order and the first match wins (specific before general). Patterns use Unicode letter lookarounds instead of `\b`, which treats å/ä/ö as non-letters, and `ending()` for Swedish compound words.
-- `src/deals/meal-deals.js` works out a meal's main ingredient (its protein) and matches it against offers for that ingredient itself, not just the same category. It also ranks stores and defines the deal period: Friday this week through Sunday two weeks ahead.
+- `src/deals/meal-deals.js` works out a meal's main ingredient (its protein) and matches it against offers for that ingredient itself, not just the same category. It also ranks stores and defines the shopping period (`shoppingPeriod`, `dealPeriod`) from the rules `shoppingDay` and `shoppingCoversDays`; by default Friday this week through Sunday two weeks ahead. `src/schedule/auto.js` plans and locks from the same rules; the comment at its top describes when.
+- The public shopping list (`src/deals/shopping.js`) is for the store the plan was made for, even if another store has better offers later, so it always matches the schedule. It only has offers that are still valid, for meals from today to the end of the period. No plan made with offers, or a period that's over, means no list. Other offers, rules and settings stay behind the login.
 
 **Web layer** (`src/app.js`, `src/routes/`):
-- Server-rendered EJS. `/backend` (admin, behind `requireAuth`) is one large `views/backend.ejs` with inline scripts.
-- Public views `/frontend`, `/frontend/ny` (a trial redesign) and `/frontend/ha` (Home Assistant iframe) share `getFrontendData()` in `src/routes/frontend.js`. `/frontend` and `/frontend/ny` load `public/frontend.js`.
+- Server-rendered EJS. `/backend` (admin, behind `requireAuth`) is one large `views/backend.ejs` with inline scripts; its menu, head and icons are in `views/partials/`. The admin and login pages use `public/admin.css` (the design shared with small-cms, `../webapp-starter`), never `site.css`, which is for the public pages.
+- Public views `/frontend` and `/frontend/ha` (Home Assistant iframe) share `getFrontendData()` in `src/routes/frontend.js`, `public/site.css` (dark only, the design shared with the small-cms site), `public/frontend.js` and the `views/partials/site-*.ejs` partials.
 - Data reaches browser scripts as `<script type="application/json">` blocks escaped with `.replace(/</g, '\\u003c')`; keep that escaping.
 - The CSP allows inline scripts and styles but nothing external, so don't add CDN assets. Fonts are self-hosted in `public/fonts/`.
 - Non-GET requests with `Sec-Fetch-Site: cross-site` or `same-site` are rejected.

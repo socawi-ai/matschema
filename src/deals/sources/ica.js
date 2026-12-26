@@ -42,8 +42,31 @@ function parseOffers(html) {
   });
 }
 
+// Every ICA store in Sweden, from the page state of ica.se/butiker/. The id
+// is ICA's account number; the offers page needs the slug that ends with it.
+function parseStores(html) {
+  return (extractJsonArray(html, 'slimStores') || []).flatMap((store) => {
+    const slug = String(store.bhsUrl || '').split('/').filter(Boolean).pop() || '';
+    if (!store.accountNumber || !store.storeName || !slug.endsWith(`-${store.accountNumber}`)) return [];
+    const address = store.address || {};
+    return [
+      {
+        id: `ica:${store.accountNumber}`,
+        externalId: slug,
+        name: store.storeName,
+        address: address.street || '',
+        city: address.city || ''
+      }
+    ];
+  });
+}
+
+async function fetchStores() {
+  return parseStores(await fetchText('https://www.ica.se/butiker/'));
+}
+
 async function fetchDeals(store) {
   return parseOffers(await fetchText(offersUrl(store.external_id)));
 }
 
-module.exports = { fetchDeals, parseOffers };
+module.exports = { fetchDeals, fetchStores, parseOffers, parseStores };

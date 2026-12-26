@@ -1,32 +1,7 @@
 // Shared by the public schedule (/frontend) and the Home Assistant view
-// (/frontend/ha): theme toggle, ingredients and offers dialog, and keeping the page
-// from going stale when it's left open.
+// (/frontend/ha): the ingredients and offers dialog, and keeping the page from
+// going stale when it's left open.
 (function () {
-  // ---------- Theme ----------
-  const toggle = document.getElementById('themeToggle');
-  const getTheme = () => document.documentElement.getAttribute('data-theme') || 'light';
-
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (toggle) {
-      toggle.textContent = theme === 'dark' ? '☀️ Ljust läge' : '🌙 Mörkt läge';
-    }
-  }
-
-  applyTheme(getTheme());
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem('matschema-theme', nextTheme);
-      } catch (_err) {
-        // Storage can be blocked (e.g. in some iframes); the toggle still works for this visit.
-      }
-      applyTheme(nextTheme);
-    });
-  }
-
   // ---------- Ingredients dialog ----------
   const dialog = document.getElementById('ingredientsDialog');
   const dataElement = document.getElementById('meal-data');
@@ -57,11 +32,11 @@
         document.getElementById('mealDealsList').replaceChildren(
           ...deals.map((deal) => {
             const item = document.createElement('li');
-            const name = document.createElement('strong');
+            const name = document.createElement('span');
             name.textContent = deal.name;
             item.append(name, deal.extra ? ` ${deal.extra}` : '');
-            const info = document.createElement('span');
-            info.className = 'shopping-info';
+            const info = document.createElement('p');
+            info.className = 'meta';
             info.textContent = deal.info.join(' · ');
             item.append(info);
             return item;
@@ -93,4 +68,12 @@
       location.reload();
     }
   });
+
+  // The Home Assistant view is always visible, so it reloads on a timer.
+  const minutes = Number(document.body.dataset.reload);
+  if (minutes) {
+    setInterval(() => {
+      if (!(dialog && dialog.open)) location.reload();
+    }, minutes * 60 * 1000);
+  }
 })();

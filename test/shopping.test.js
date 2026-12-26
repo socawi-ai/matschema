@@ -67,6 +67,8 @@ test('an offer’s details as short texts', () => {
 test('the public shopping list follows the plan’s store and period, prominent until the shop', async () => {
   assert.equal(await getPublicShopping(new Date(2026, 9, 13, 9)), null, 'no plan made with offers');
 
+  const { addDealStore } = require('../src/data/deals');
+  await addDealStore({ id: 'willys:2120', chain: 'willys', externalId: '2120', name: 'Willys Östersund' });
   const plan = { storeId: 'willys:2120', from: '2026-10-16', to: '2026-11-02', plannedAt: new Date(2026, 9, 12, 18).toISOString() };
   await store.saveSetting('dealPlan', plan);
 

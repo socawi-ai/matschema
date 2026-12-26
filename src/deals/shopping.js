@@ -5,7 +5,7 @@
 const { getCategoryOverrides, getDealStores } = require('../data/deals');
 const { getMeals, getSchedules, getSetting } = require('../data/store');
 const { dayText, periodLabel } = require('../schedule/fill');
-const { parseISODate, startOfWeek, toISODate } = require('../utils/scheduler');
+const { parseISODate, toISODate } = require('../utils/scheduler');
 const { EVERYDAY_CATEGORIES } = require('./categories');
 const { MAIN_INGREDIENT_CATEGORIES, dealsForMeal, getCurrentMainDeals } = require('./meal-deals');
 
@@ -76,8 +76,8 @@ function buildShoppingList(weeks, meals, deals, { from, to }, overrides = new Ma
 // wasn't made with offers or its period is over. Days before today are left
 // out.
 //   storeName, periodLabel (the whole period), from (today or later), to
-//   prominent – the plan is from this week and it's Monday–Thursday, i.e.
-//               the shop is still to be done; otherwise shown toned down
+//   prominent – the period hasn't started, i.e. the shop is still to be
+//               done; otherwise shown toned down
 //   groups, dealCount, mealDeals – see buildShoppingList
 async function getPublicShopping(now = new Date()) {
   const plan = await getSetting('dealPlan');
@@ -95,13 +95,12 @@ async function getPublicShopping(now = new Date()) {
     { from, to: plan.to },
     await getCategoryOverrides()
   );
-  const day = now.getDay();
   return {
     storeName: store.name,
     periodLabel: periodLabel({ start: parseISODate(plan.from), end: parseISODate(plan.to) }),
     from,
     to: plan.to,
-    prominent: day >= 1 && day <= 4 && Date.parse(plan.plannedAt) >= startOfWeek(now).getTime(),
+    prominent: today < plan.from,
     groups,
     dealCount: groups.reduce((sum, group) => sum + group.deals.length, 0),
     mealDeals

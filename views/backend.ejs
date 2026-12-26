@@ -1,20 +1,10 @@
 <!doctype html>
 <html lang="sv">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matschema Admin</title>
-    <script>
-      (function () {
-        const saved = localStorage.getItem('matschema-theme');
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = saved || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
-    <link rel="stylesheet" href="/styles.css" />
+<%- include('partials/admin-head', { title: 'Matschema · Admin' }) %>
   </head>
-  <body class="admin-body">
+  <body class="admin-body has-nav">
+<%- include('partials/admin-nav') %>
     <%
       const TYPE_LABELS = { regular: '🍽 Vanlig', vegetarian: '🥕 Vegetarisk', fish: '🐟 Fisk', special: '⭐ Special' };
       const mealType = (meal) => (meal.tags || []).includes('vegetarian') ? 'vegetarian' : ((meal.tags || []).includes('fish') ? 'fish' : 'regular');
@@ -41,31 +31,10 @@
       };
     %>
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
-    <main class="page admin-page">
-      <header class="frontend-hero admin-hero">
-        <div>
-          <h1>Matschema admin <span class="app-version">v<%= appVersion %></span></h1>
-          <p class="admin-userline">Inloggad som <strong id="current-username"><%= currentUser ? (currentUser.username || currentUser.email) : "okänd" %></strong></p>
-        </div>
-        <div class="actions">
-          <a class="button secondary" href="/frontend" target="_blank" rel="noopener">Visa schemat ↗</a>
-          <button type="button" id="themeToggle" class="button secondary" aria-label="Byt färgtema">🌙 Mörkt läge</button>
-          <form method="post" action="/auth/logout">
-            <button type="submit" class="button secondary">Logga ut</button>
-          </form>
-        </div>
-      </header>
-
+    <main class="admin-page">
       <% if (error) { %>
         <p class="message error"><%= error %></p>
       <% } %>
-
-      <nav class="admin-tabs" role="tablist">
-        <button type="button" class="admin-tab" role="tab" data-tab="schema">📅 Schema</button>
-        <button type="button" class="admin-tab" role="tab" data-tab="maltider">🍽 Måltider</button>
-        <button type="button" class="admin-tab" role="tab" data-tab="erbjudanden">🏷 Erbjudanden</button>
-        <button type="button" class="admin-tab" role="tab" data-tab="installningar">⚙️ Inställningar</button>
-      </nav>
 
       <!-- ============ Schema ============ -->
       <section class="tab-panel" id="tab-schema" role="tabpanel">
@@ -75,25 +44,28 @@
             const inDealPeriod = (date) => date >= dealPlanning.from && date < dealPlanning.to;
           %>
           <script type="application/json" id="deal-planning-data"><%- JSON.stringify(dealPlanning).replace(/</g, '\\u003c') %></script>
-          <div class="panel-toolbar">
-            <form method="post" action="/backend/schedule/generate" data-async data-refresh="#schedule-section">
-              <button type="submit" class="button">✨ Fyll tomma dagar</button>
-            </form>
-            <% if (dealPlanning.active) { %>
-              <button type="button" class="button secondary" id="replan-button">🏷 Planera om med erbjudanden</button>
-            <% } %>
-            <p class="muted">Fyller tomma dagar <%= rules.planningHorizonWeeks %> veckor framåt enligt reglerna. Dagar du redan valt ändras inte.</p>
-          </div>
+          <header class="panel-head">
+            <h2>Schema</h2>
+            <div class="actions">
+              <% if (dealPlanning.active) { %>
+                <button type="button" class="button secondary" id="replan-button">Planera om med erbjudanden</button>
+              <% } %>
+              <form method="post" action="/backend/schedule/generate" data-async data-refresh="#schedule-section">
+                <button type="submit" class="button">Fyll tomma dagar</button>
+              </form>
+            </div>
+          </header>
+          <p class="muted panel-hint"><strong>Fyll tomma dagar</strong> fyller tomma dagar <%= rules.planningHorizonWeeks %> veckor framåt enligt reglerna. Dagar du redan valt ändras inte.</p>
           <% if (autoPlanStatus) { %>
-            <div class="auto-plan-status">
-              <strong>🤖 Automatisk planering</strong>
+            <div class="info-box">
+              <strong>Automatisk planering</strong>
               <% autoPlanStatus.forEach(function(line) { %><p class="muted"><%= line %></p><% }) %>
             </div>
           <% } %>
           <% if (dealPlanning.active) { %>
-            <div class="deal-planning-info">
+            <div class="info-box">
               <label class="deal-store-choice">
-                🏷 Handla på
+                Handla på
                 <select id="shopping-store">
                   <option value="auto" <%= dealPlanning.chosenStore === 'auto' ? 'selected' : '' %>>Automatiskt – bäst just nu</option>
                   <% dealPlanning.storeRanking.forEach(function(r) { %>
@@ -136,7 +108,7 @@
                   <% if (isCurrent) { %><span class="pill">Denna vecka</span><% } %>
                 </h2>
                 <form method="post" action="/backend/schedule/<%= schedule.id %>/delete" data-async data-refresh="#schedule-section" data-confirm="Ta bort vecka <%= schedule.weekNumber %>? Den kan fyllas igen efteråt.">
-                  <button type="submit" class="button secondary icon-button" title="Ta bort veckan">🗑</button>
+                  <button type="submit" class="button secondary icon-button" title="Ta bort veckan" aria-label="Ta bort vecka <%= schedule.weekNumber %>">🗑</button>
                 </form>
               </div>
 
@@ -182,16 +154,19 @@
 
       <!-- ============ Måltider ============ -->
       <section class="tab-panel" id="tab-maltider" role="tabpanel" hidden>
+        <header class="panel-head">
+          <h2>Måltider</h2>
+          <div class="actions"><button type="button" class="button" id="new-meal-button">Ny måltid</button></div>
+        </header>
         <div class="panel-toolbar">
-          <input type="search" id="meal-search" placeholder="Sök måltid eller ingrediens…" autocomplete="off" />
-          <button type="button" class="button" id="new-meal-button">+ Ny måltid</button>
+          <input type="search" id="meal-search" placeholder="Sök måltid eller ingrediens…" aria-label="Sök måltid eller ingrediens" autocomplete="off" />
         </div>
 
         <div id="meals-section">
           <script type="application/json" id="meals-data"><%- JSON.stringify(meals.map((meal) => ({ id: meal.id, name: meal.name, type: mealType(meal), special: Boolean(meal.special), ingredients: meal.ingredients || [], mainCategories: meal.mainCategories, ingredientCategories: meal.ingredientCategories }))).replace(/</g, '\\u003c') %></script>
 
           <% if (!meals.length) { %>
-            <div class="card empty-state"><p>Inga måltider ännu. Lägg till din första med <strong>+ Ny måltid</strong>.</p></div>
+            <div class="card empty-state"><p>Inga måltider ännu. Lägg till din första med <strong>Ny måltid</strong>.</p></div>
           <% } else { %>
             <p class="muted meal-count"><%= meals.length %> måltider · klicka på en måltid för att ändra den</p>
             <ul class="meal-rows">
@@ -207,7 +182,8 @@
                     <span class="meal-row-tags">
                       <span class="badge"><%= TYPE_LABELS[mealType(meal)] %></span>
                       <% if (meal.special) { %><span class="badge badge-special"><%= TYPE_LABELS.special %></span><% } %>
-                      <% if (meal.mainCategories.length) { %>
+                      <% if (!hasStores) { %>
+                      <% } else if (meal.mainCategories.length) { %>
                         <% meal.mainCategories.forEach(function(id) { const c = everydayCategories.find((x) => x.id === id); %>
                           <span class="badge badge-main" title="Huvudråvara – styr om rätten prioriteras vid erbjudanden"><%= c.emoji %> <%= c.label %></span>
                         <% }) %>
@@ -228,13 +204,16 @@
       <!-- ============ Erbjudanden ============ -->
       <section class="tab-panel" id="tab-erbjudanden" role="tabpanel" hidden>
         <div id="deals-section">
-          <div class="card compact-card deal-stores">
-            <div class="deal-stores-head">
-              <h2>Butiker</h2>
+          <header class="panel-head">
+            <h2>Erbjudanden</h2>
+            <div class="actions">
               <form method="post" action="/backend/deals/refresh" data-async data-refresh="#deals-section" data-busy-text="Hämtar…">
-                <button type="submit" class="button">🔄 Uppdatera nu</button>
+                <button type="submit" class="button">Uppdatera nu</button>
               </form>
             </div>
+          </header>
+          <div class="card deal-stores">
+            <h3>Butiker</h3>
             <ul class="deal-store-list">
               <% dealStores.forEach(function(store) { %>
                 <li class="deal-store <%= store.enabled ? '' : 'is-disabled' %>">
@@ -270,7 +249,7 @@
             data-next-start="<%= nextWeekStart.getTime() %>"
             data-next-end="<%= nextWeekEnd.getTime() %>"
           ></div>
-          <p class="message deal-next-note" id="deal-next-note" hidden>
+          <p class="deal-next-note" id="deal-next-note" hidden>
             <% if (storesWithoutNextWeek.length) { %>
               <strong><%= storesWithoutNextWeek.join(', ') %></strong> har inte publicerat nästa veckas erbjudanden ännu.
               Här visas bara deras erbjudanden som fortsätter gälla nästa vecka. Vi hämtar oftare på helger, så de dyker upp här när butikerna publicerar dem.
@@ -281,10 +260,10 @@
 
           <div class="deal-view-row">
             <div class="deal-view" role="group" aria-label="Vilka erbjudanden">
-              <button type="button" class="day-chip-button active" data-deal-view="everyday">🛒 Vardagsvaror</button>
+              <button type="button" class="day-chip-button active" data-deal-view="everyday">Vardagsvaror</button>
               <button type="button" class="day-chip-button" data-deal-view="all">Alla erbjudanden</button>
               <button type="button" class="day-chip-button" data-deal-view="new" title="Varor som dykt upp den senaste veckan – kolla att de hamnat i rätt kategori">
-                🆕 Nya varor <span class="deal-new-count"></span>
+                Nya varor <span class="deal-new-count"></span>
               </button>
             </div>
             <label class="deal-category-picker">
@@ -299,7 +278,7 @@
           </div>
 
           <div class="panel-toolbar">
-            <input type="search" id="deal-search" data-preserve placeholder="Sök vara, märke eller kategori…" autocomplete="off" />
+            <input type="search" id="deal-search" data-preserve aria-label="Sök erbjudande" placeholder="Sök vara, märke eller kategori…" autocomplete="off" />
             <div class="deal-filter" role="group" aria-label="Filtrera på butik">
               <button type="button" class="day-chip-button active" data-deal-store="">Alla</button>
               <% dealStores.filter((s) => s.enabled).forEach(function(store) { %>
@@ -315,7 +294,7 @@
           <% } else { %>
             <p class="deal-list-head">
               <span class="muted"><span id="deal-count"><%= deals.length %></span> erbjudanden</span>
-              <span class="deal-today">📅 Idag: <strong><%= todayLabel %></strong></span>
+              <span class="deal-today">Idag: <strong><%= todayLabel %></strong></span>
             </p>
             <ul class="deal-rows">
               <%
@@ -382,9 +361,12 @@
 
       <!-- ============ Inställningar ============ -->
       <section class="tab-panel" id="tab-installningar" role="tabpanel" hidden>
+        <header class="panel-head">
+          <h2>Inställningar</h2>
+        </header>
         <div class="settings-grid">
-          <div class="card compact-card">
-            <h2>Planeringsregler</h2>
+          <div class="card">
+            <h3>Planeringsregler</h3>
             <p class="rules-summary" id="rules-summary"></p>
             <form id="planning-rules-form" method="post" action="/backend/rules" class="settings-form" data-async data-refresh="#schedule-section">
               <div class="number-row">
@@ -402,7 +384,7 @@
               <fieldset class="day-choice-group">
                 <legend>⭐ Specialdagar (får specialmåltider)</legend>
                 <div class="day-chips">
-                  <% ['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'].forEach(function(day) { %>
+                  <% DAYS.forEach(function(day) { %>
                     <label class="day-chip"><input type="checkbox" name="specialDays" value="<%= day %>" <%= rules.specialDays.includes(day) ? 'checked' : '' %> /><span><%= day.slice(0, 3) %></span></label>
                   <% }) %>
                 </div>
@@ -415,24 +397,41 @@
               <fieldset class="day-choice-group">
                 <legend>🥕 Dagar som får vara vegetariska</legend>
                 <div class="day-chips">
-                  <% ['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'].forEach(function(day) { %>
+                  <% DAYS.forEach(function(day) { %>
                     <label class="day-chip"><input type="checkbox" name="vegetarianAllowedDays" value="<%= day %>" <%= rules.vegetarianAllowedDays.includes(day) ? 'checked' : '' %> /><span><%= day.slice(0, 3) %></span></label>
                   <% }) %>
                 </div>
               </fieldset>
 
+              <!-- Hidden, not left out, without stores: the form still sends the saved values. -->
+              <div id="deal-rules" class="settings-form" <%= hasStores ? '' : 'hidden' %>>
+              <fieldset class="day-choice-group">
+                <legend>🛒 Storhandling</legend>
+                <div class="number-row is-pair">
+                  <label>Handlar senast på
+                    <select name="shoppingDay">
+                      <% DAYS.forEach(function(day) { %><option value="<%= day %>" <%= rules.shoppingDay === day ? 'selected' : '' %>><%= day %></option><% }) %>
+                    </select>
+                  </label>
+                  <label>Maten räcker (dagar)
+                    <input type="number" min="1" max="21" name="shoppingCoversDays" value="<%= rules.shoppingCoversDays %>" />
+                  </label>
+                </div>
+                <p class="muted" id="shopping-summary"></p>
+              </fieldset>
+
               <label class="inline-check">
                 <input type="checkbox" name="prioritizeDeals" <%= rules.prioritizeDeals ? 'checked' : '' %> />
-                🏷 Välj rätter med erbjudanden på huvudråvaran först (fredag–söndag två veckor fram)
+                <span>Välj rätter med erbjudanden på huvudråvaran först, för dagarna du handlar till</span>
               </label>
 
               <label class="inline-check">
                 <input type="checkbox" name="autoPlan" <%= rules.autoPlan ? 'checked' : '' %> />
-                🤖 Planera om automatiskt varje vecka när nya erbjudanden kommer (mån–tis), i butiken med flest erbjudanden. Från fredag räknas dagarna som handlade och ändras inte.
+                <span>Planera om automatiskt varje vecka när nya erbjudanden kommer, i butiken med flest erbjudanden. Dagen efter storhandlingen räknas dagarna som handlade och ändras inte.</span>
               </label>
 
               <fieldset class="day-choice-group">
-                <legend>🛒 Butiker jag storhandlar i</legend>
+                <legend>Butiker jag storhandlar i</legend>
                 <p class="muted">Du handlar i en av dem åt gången. Schemat väljer den med erbjudanden för flest rätter, om du inte väljer själv under Schema.</p>
                 <div class="day-chips">
                   <% dealStores.forEach(function(store) { %>
@@ -440,24 +439,63 @@
                   <% }) %>
                 </div>
               </fieldset>
+              </div>
 
               <p class="autosave-hint" id="rules-autosave-status">Ändringar sparas automatiskt och gäller nästa gång tomma dagar fylls.</p>
             </form>
           </div>
 
-          <div class="card compact-card">
-            <h2>Konto</h2>
+          <div class="card">
+            <h3>Butiker</h3>
+            <div id="stores-section">
+              <% if (!hasStores) { %>
+                <p class="muted">Lägg till butikerna där du handlar, så hämtas deras erbjudanden och schemat kan planeras efter dem. Utan butiker fungerar Matschema som en vanlig matplanerare.</p>
+              <% } else { %>
+                <ul class="store-list">
+                  <% dealStores.forEach(function(store) { %>
+                    <li>
+                      <span><%= store.name %></span>
+                      <form method="post" action="/backend/deals/stores/<%= encodeURIComponent(store.id) %>/delete" data-async data-refresh="#schedule-section,#meals-section,#deals-section,#stores-section,#deal-rules" data-confirm="Ta bort <%= store.name %> och butikens erbjudanden? Schemat ändras inte.">
+                        <button type="submit" class="button secondary icon-button" title="Ta bort <%= store.name %>" aria-label="Ta bort <%= store.name %>">🗑</button>
+                      </form>
+                    </li>
+                  <% }) %>
+                </ul>
+              <% } %>
+            </div>
+            <form id="store-search-form" class="settings-form">
+              <label for="store-search">Lägg till butik (Willys, ICA, Coop eller Lidl)</label>
+              <div class="store-search-row">
+                <input type="search" id="store-search" minlength="2" maxlength="100" required placeholder="Ort eller butik, t.ex. Umeå" autocomplete="off" />
+                <button type="submit" class="button">Sök</button>
+              </div>
+            </form>
+            <p class="muted" id="store-search-status" aria-live="polite" hidden></p>
+            <ul class="store-list" id="store-search-results"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Konto ============ -->
+      <section class="tab-panel" id="tab-konto" role="tabpanel" hidden>
+        <header class="panel-head">
+          <h2>Konto</h2>
+        </header>
+        <div class="settings-grid">
+          <div class="card">
+            <h3>Användarnamn</h3>
             <form method="post" action="/backend/settings/username" class="settings-form" data-async data-reset-on-success data-keep="username">
-              <h3>Användarnamn</h3>
               <label for="username">Nytt användarnamn</label>
               <input id="username" name="username" type="text" value="<%= currentUser ? (currentUser.username || currentUser.email) : '' %>" required maxlength="64" autocomplete="username" />
               <label for="usernamePassword">Nuvarande lösenord</label>
               <input id="usernamePassword" name="currentPassword" type="password" required autocomplete="current-password" />
               <button type="submit" class="button">Spara användarnamn</button>
             </form>
+          </div>
 
+          <div class="card">
+            <h3>Lösenord</h3>
             <form method="post" action="/backend/settings/password" class="settings-form" data-async data-reset-on-success>
-              <h3>Lösenord</h3>
               <label for="passwordCurrent">Nuvarande lösenord</label>
               <input id="passwordCurrent" name="currentPassword" type="password" required autocomplete="current-password" />
               <label for="passwordNew">Nytt lösenord (minst 8 tecken)</label>
@@ -469,6 +507,8 @@
           </div>
         </div>
       </section>
+
+      <footer class="admin-footer">Matschema v<%= appVersion %></footer>
     </main>
 
     <!-- One shared picker for every day in the schedule. -->
@@ -587,23 +627,6 @@
 
     <script>
       (function () {
-        // ---------- Theme ----------
-        const themeToggle = document.getElementById('themeToggle');
-        const getTheme = () => document.documentElement.getAttribute('data-theme') || 'light';
-        function applyTheme(theme) {
-          document.documentElement.setAttribute('data-theme', theme);
-          themeToggle.textContent = theme === 'dark' ? '☀️ Ljust läge' : '🌙 Mörkt läge';
-        }
-        applyTheme(getTheme());
-        themeToggle.addEventListener('click', () => {
-          const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
-          localStorage.setItem('matschema-theme', nextTheme);
-          applyTheme(nextTheme);
-        });
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-          if (!localStorage.getItem('matschema-theme')) applyTheme(event.matches ? 'dark' : 'light');
-        });
-
         // ---------- Toasts ----------
         const toastContainer = document.getElementById('toast-container');
         function showToast(message, isError) {
@@ -619,9 +642,11 @@
         }
 
         // ---------- Tabs ----------
-        const TABS = ['schema', 'maltider', 'erbjudanden', 'installningar'];
+        const TABS = ['schema', 'maltider', 'erbjudanden', 'installningar', 'konto'];
         function showTab(name) {
-          const tab = TABS.includes(name) ? name : 'schema';
+          // The deals tab is hidden until there's a store.
+          const available = TABS.includes(name) && !document.querySelector(`.admin-tab[data-tab="${name}"]`).hidden;
+          const tab = available ? name : 'schema';
           document.querySelectorAll('.admin-tab').forEach((button) => {
             const active = button.dataset.tab === tab;
             button.classList.toggle('active', active);
@@ -652,12 +677,14 @@
             const current = document.querySelector(selector.trim());
             if (fresh && current) current.replaceWith(fresh);
           });
+          document.getElementById('menu-erbjudanden').hidden = doc.getElementById('menu-erbjudanden').hidden;
           preserved.forEach(([id, value]) => {
             const input = document.getElementById(id);
             if (input) input.value = value;
           });
           applyMealSearch();
           applyDealFilter();
+          updateRulesSummary();
         }
 
         // POSTs form data and shows the server's message or error as a toast.
@@ -950,6 +977,86 @@
           if (ok) mealDialog.close();
         });
 
+        // ---------- Settings: find and add stores ----------
+        const storeSearchForm = document.getElementById('store-search-form');
+        const storeSearchStatus = document.getElementById('store-search-status');
+        const storeSearchResults = document.getElementById('store-search-results');
+        const CHAIN_NAMES = { willys: 'Willys', ica: 'ICA', coop: 'Coop', lidl: 'Lidl' };
+
+        function showStoreStatus(message) {
+          storeSearchStatus.textContent = message;
+          storeSearchStatus.hidden = !message;
+        }
+
+        function storeResult(store) {
+          const item = document.createElement('li');
+          const label = document.createElement('span');
+          const name = document.createElement('strong');
+          name.textContent = store.name;
+          const where = document.createElement('span');
+          where.className = 'store-address';
+          where.textContent = store.national
+            ? 'Samma erbjudanden i alla butiker'
+            : [store.address, store.city].filter(Boolean).join(', ');
+          label.append(name, where);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'button secondary';
+          button.dataset.addStore = store.id;
+          button.disabled = store.added;
+          button.textContent = store.added ? 'Tillagd ✓' : 'Lägg till';
+          button.setAttribute('aria-label', `${button.textContent}: ${store.name}`);
+          item.append(label, button);
+          return item;
+        }
+
+        storeSearchForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const button = storeSearchForm.querySelector('button');
+          button.disabled = true;
+          storeSearchResults.replaceChildren();
+          showStoreStatus('Söker…');
+          try {
+            const query = document.getElementById('store-search').value.trim();
+            const response = await fetch(`/backend/deals/stores/search?q=${encodeURIComponent(query)}`, {
+              headers: { 'X-Requested-With': 'fetch' }
+            });
+            if (response.redirected) throw new Error('Du har loggats ut. Ladda om sidan och logga in igen.');
+            const result = await response.json().catch(() => null);
+            if (!response.ok || !result) throw new Error((result && result.error) || 'Sökningen gick inte. Försök igen.');
+            storeSearchResults.replaceChildren(...result.stores.map(storeResult));
+            showStoreStatus([
+              result.stores.some((store) => !store.national) || /lidl/i.test(query) ? '' : 'Ingen butik matchar sökningen.',
+              result.truncated ? 'Alla träffar visas inte. Skriv mer, t.ex. ort och butiksnamn.' : '',
+              result.failed.length ? `Kunde inte söka hos ${result.failed.map((chain) => CHAIN_NAMES[chain] || chain).join(', ')} just nu.` : ''
+            ].filter(Boolean).join(' '));
+          } catch (err) {
+            showStoreStatus(err.message || 'Kunde inte nå servern. Försök igen.');
+          } finally {
+            button.disabled = false;
+          }
+        });
+
+        // The button may be stale after a store is removed, so follow the list.
+        document.addEventListener('submit', (event) => {
+          if (/\/deals\/stores\/[^/]+\/delete$/.test(event.target.action || '')) {
+            event.target.addEventListener('async:done', () => {
+              storeSearchResults.replaceChildren();
+              showStoreStatus('');
+            }, { once: true });
+          }
+        });
+
+        storeSearchResults.addEventListener('click', async (event) => {
+          const button = event.target.closest('[data-add-store]');
+          if (!button) return;
+          button.disabled = true;
+          button.textContent = 'Hämtar…';
+          const ok = await post('/backend/deals/stores', { id: button.dataset.addStore }, '#schedule-section,#meals-section,#deals-section,#stores-section,#deal-rules');
+          button.disabled = ok;
+          button.textContent = ok ? 'Tillagd ✓' : 'Lägg till';
+        });
+
         // ---------- Deals: store switches, search, store filter ----------
         // Forms marked data-autosubmit save as soon as a field changes.
         document.addEventListener('change', (event) => {
@@ -1158,6 +1265,7 @@
         const rulesStatus = document.getElementById('rules-autosave-status');
         const rulesSummary = document.getElementById('rules-summary');
         const SHORT = { Måndag: 'mån', Tisdag: 'tis', Onsdag: 'ons', Torsdag: 'tor', Fredag: 'fre', Lördag: 'lör', Söndag: 'sön' };
+        const DAYS = Object.keys(SHORT);
         const dayList = (days, last = 'och') => days.map((d) => SHORT[d]).join(', ').replace(/, ([^,]*)$/, ` ${last} $1`);
 
         function updateRulesSummary() {
@@ -1178,6 +1286,16 @@
             : 'Inget vegetariskt.');
           parts.push('Övriga dagar: vanliga rätter, aldrig samma rätt två gånger i veckan.');
           rulesSummary.textContent = parts.join(' ');
+
+          // "Maten är för fredag till söndag, 17 dagar."
+          const first = (DAYS.indexOf(fd.get('shoppingDay')) + 1) % 7;
+          const count = Math.min(21, Math.max(1, Number(fd.get('shoppingCoversDays')) || 1));
+          const day = (index) => DAYS[index % 7].toLowerCase();
+          const weeksLater = Math.floor((first + count - 1) / 7);
+          const later = ['', ' veckan efter', ' två veckor senare', ' tre veckor senare'][weeksLater];
+          document.getElementById('shopping-summary').textContent = count === 1
+            ? `Maten är för ${day(first)}en efter.`
+            : `Maten är för ${day(first)} till och med ${day(first + count - 1)}${later}.`;
         }
         updateRulesSummary();
 

@@ -1,35 +1,14 @@
 <!doctype html>
 <html lang="sv">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matschema Inloggning</title>
-    <script>
-      (function () {
-        const saved = localStorage.getItem('matschema-theme');
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = saved || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
-    <link rel="stylesheet" href="/styles.css" />
+<%- include('partials/admin-head', { title: 'Logga in – Matschema' }) %>
   </head>
   <body class="admin-body">
-    <main class="page admin-page">
-      <header class="frontend-hero admin-hero">
-        <div>
-          <p class="frontend-eyebrow">Admin</p>
-          <h1>Inloggning</h1>
-          <p class="frontend-lead">Logga in för att hantera måltider och scheman.</p>
-        </div>
-        <div class="actions">
-          <button type="button" id="themeToggle" class="button secondary frontend-theme-toggle" aria-label="Byt färgtema">🌙 Mörkt läge</button>
-          <a class="button frontend-admin-button" href="/frontend">Frontend</a>
-        </div>
-      </header>
-      <section class="card login-card admin-card">
-        <h2>Inloggning för admin</h2>
-
+    <div class="corner-tool"><%- include('partials/theme-toggle') %></div>
+    <main class="login-page">
+      <h1>Matschema</h1>
+      <p class="muted">Logga in för att hantera måltider och scheman.</p>
+      <section class="card login-card">
         <% if (error) { %>
           <p class="message error"><%= error %></p>
         <% } %>
@@ -39,43 +18,12 @@
           <input id="username" name="username" type="text" autocomplete="username" required />
 
           <label for="password">Lösenord</label>
-          <input id="password" name="password" type="password" required />
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
 
           <button type="submit" class="button">Logga in</button>
         </form>
-
-        <p><a href="/frontend">Tillbaka till frontend</a></p>
       </section>
+      <a class="back-link" href="/frontend">← Till schemat</a>
     </main>
-
-    <script>
-      const toggle = document.getElementById('themeToggle');
-
-      function getTheme() {
-        return document.documentElement.getAttribute('data-theme') || 'light';
-      }
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        const isDark = theme === 'dark';
-        toggle.textContent = isDark ? '☀️ Ljust läge' : '🌙 Mörkt läge';
-      }
-
-      applyTheme(getTheme());
-
-      toggle.addEventListener('click', () => {
-        const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('matschema-theme', nextTheme);
-        applyTheme(nextTheme);
-      });
-
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      mediaQuery.addEventListener('change', (event) => {
-        if (localStorage.getItem('matschema-theme')) {
-          return;
-        }
-        applyTheme(event.matches ? 'dark' : 'light');
-      });
-    </script>
   </body>
 </html>

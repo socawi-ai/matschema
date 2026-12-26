@@ -71,10 +71,9 @@ test('Coop offers', () => {
   assert.throws(() => coop.parseOffers({ error: 'x' }), /oväntat svar/);
 });
 
-test('Lidl campaign pages and products', () => {
-  assert.deepEqual(lidl.findCampaignPages(fixture('lidl-home.html')), ['/c/superklipp-fran-torsdag/a10103955']);
-
-  const products = lidl.parseProducts(fixture('lidl-page.html'));
+test('Lidl offers', () => {
+  const json = JSON.parse(fixture('lidl.json'));
+  const products = lidl.parseOffers({ items: json.items.slice(0, -3) }, Date.parse('2026-10-08T12:00:00Z'));
   assert.deepEqual(
     products.map((p) => p.name),
     ['Arla Präst®', "VITA D'OR Rapsolja", 'MATRIKET Mild lättyoghurt vanilj', 'Bananer', 'RYNECZEK LIDLA Gurka'],
@@ -97,12 +96,40 @@ test('Lidl campaign pages and products', () => {
   assert.equal(cucumber.validFrom, '2026-09-27T22:00:00.000Z', 'of a past and an upcoming period, the one matching the current price');
 });
 
+test('Lidl: plants and past campaigns are left out', () => {
+  // The last three products are from December 2026: next week's offer, one
+  // that ends on Sunday 27/12 and an orchid.
+  const items = JSON.parse(fixture('lidl.json')).items.slice(-3);
+  const names = (now) => lidl.parseOffers({ items }, Date.parse(now)).map((p) => p.name);
+  assert.deepEqual(names('2026-12-26T21:00:00Z'), ['TRATTORIA ALFREDO Stenugnspizza salami', 'DELUXE Cantuccini']);
+  // Still listed after its last day, with a price that no longer matches.
+  items[1].gridbox.data.regionsPrices[1].currentPrice.endDate = '2027-01-10T22:59:59Z';
+  assert.deepEqual(names('2026-12-28T12:00:00Z'), ['TRATTORIA ALFREDO Stenugnspizza salami'], 'campaign over');
+  const products = lidl.parseOffers({ items }, Date.parse('2026-12-26T21:00:00Z'));
+  assert.equal(products[0].validFrom, '2026-12-29T23:00:00.000Z', 'Wednesday 30/12, Swedish time');
+  assert.deepEqual(lidl.parseOffers({}), []);
+});
+
+test('Lidl pages through the search until it has everything', async (t) => {
+  const { items } = JSON.parse(fixture('lidl.json'));
+  const offsets = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const offset = Number(new URL(url).searchParams.get('offset'));
+    offsets.push(offset);
+    return new Response(JSON.stringify({ numFound: 130, items: items }));
+  });
+  await lidl.fetchDeals();
+  assert.deepEqual(offsets, [0, 60, 120]);
+  t.mock.method(globalThis, 'fetch', async () => new Response('{"numFound":0,"items":[]}'));
+  await assert.rejects(lidl.fetchDeals(), /inga erbjudanden/);
+});
+
 test('stored deals: replace, filter by date and store, keep old deals when a fetch fails', async () => {
   const deals = require('../src/data/deals');
   const service = require('../src/deals');
 
-  const stores = await deals.getDealStores();
-  assert.deepEqual(stores.map((s) => s.id), ['willys:2120', 'ica:1003733', 'ica:1004224', 'coop:231900', 'lidl:se']);
+  assert.deepEqual(await deals.getDealStores(), [], 'a new install has no stores');
+  assert.equal(await deals.addDealStore({ id: 'willys:2120', chain: 'willys', externalId: '2120', name: 'Willys Östersund' }), true);
 
   const now = new Date('2026-10-08T12:00:00Z');
   const deal = (externalId, validFrom, validTo) => ({ externalId, name: externalId, dealText: '10 kr', validFrom, validTo });
@@ -128,8 +155,6 @@ test('stored deals: replace, filter by date and store, keep old deals when a fet
   service.SOURCES.willys.fetchDeals = async () => {
     throw new Error('willys.se svarade 503');
   };
-  const disableOthers = ['ica:1003733', 'ica:1004224', 'coop:231900', 'lidl:se'];
-  for (const id of disableOthers) await deals.setDealStoreEnabled(id, false);
   try {
     const results = await service.refreshDeals();
     assert.deepEqual(results, [{ store: 'Willys Östersund', ok: false, error: 'willys.se svarade 503' }]);

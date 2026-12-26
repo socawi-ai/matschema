@@ -1,0 +1,718 @@
+/* The public schedule and the Home Assistant view. The dark aurora sky, the
+   typeface and the mint accent are shared with the small-cms site; the shopping
+   list and the weeks are panels on top of it. The admin has its own admin.css. */
+
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0a1416;
+  --text: #ecf6f3;
+  --text-soft: #c4d8d5; /* dates, details */
+  --accent: #a5efc8; /* headings, today */
+  --line: color-mix(in srgb, var(--text) 14%, transparent);
+  /* Panels let the sky through. No backdrop-filter: it would be redrawn while the sky moves. */
+  --panel: color-mix(in srgb, #14262a 66%, transparent);
+  --radius: 18px;
+  /* Meal types, as a tint behind their marker. */
+  --fish: #6cc4ee;
+  --veg: #8fdc8a;
+  --special: #f5cf6b;
+  --deal: #ffab85;
+  --gutter: clamp(20px, 5vw, 72px);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--accent);
+  font-size: 28px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meta {
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  color: var(--text);
+}
+
+/* A planned meal: a button when it has ingredients to show. */
+.meal {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+}
+
+button.meal {
+  cursor: pointer;
+}
+
+button.meal:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.meal.is-placeholder {
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* ---------- Background ---------- */
+
+/* Fixed behind the page (which sits above it, z-index 1): soft glows, a
+   slowly turning color wheel and stars. All pictures, rendered once
+   (by small-cms, scripts/render-backdrop.js) and only moved. Blurs, gradients and SVG
+   filters drawn by CSS would be redrawn while anything in the backdrop moves. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: url(/backdrop/glows.webp) center / 100% 100% no-repeat;
+}
+
+.backdrop img {
+  display: block;
+  max-width: none;
+  user-select: none;
+}
+
+.stars {
+  position: absolute;
+  inset: -10%;
+  /* Two scattered layers of tiny stars, as repeating tiles. */
+  background: url(/backdrop/stars-near.webp) 0 0 / 380px 380px;
+  opacity: 0.55;
+  animation: twinkle 7s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+.stars-far {
+  background: url(/backdrop/stars-far.webp) 70px 40px / 230px 230px;
+  opacity: 0.3;
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+
+/* Firefox redraws the whole backdrop on every frame of an opacity animation
+   in it, while transforms stay cheap: the twinkling star fields took it from
+   60 to about 20 frames per second. There the fields stand still, and a few
+   brighter stars twinkle by scale instead. Other browsers never show the sparks. */
+.spark {
+  display: none;
+}
+
+@supports (-moz-appearance: none) {
+  .stars {
+    animation: none;
+    will-change: auto;
+    opacity: 0.42;
+  }
+
+  .stars-far {
+    opacity: 0.3;
+  }
+
+  .spark {
+    position: absolute;
+    display: block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #e4f0ee;
+    box-shadow: 0 0 6px 1px color-mix(in srgb, #6cc4ee 70%, transparent);
+    animation: sparkle 6s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .spark:nth-of-type(1) { top: 12%; left: 22%; }
+  .spark:nth-of-type(2) { top: 31%; left: 63%; animation-duration: 8s; animation-delay: -3s; }
+  .spark:nth-of-type(3) { top: 58%; left: 12%; animation-duration: 7s; animation-delay: -5s; }
+  .spark:nth-of-type(4) { top: 72%; left: 81%; animation-duration: 9s; animation-delay: -2s; background: #cdeea6; }
+  .spark:nth-of-type(5) { top: 8%; left: 86%; animation-duration: 5s; animation-delay: -1s; background: #6cc4ee; }
+  .spark:nth-of-type(6) { top: 46%; left: 40%; animation-duration: 10s; animation-delay: -6s; background: #6fd6c9; }
+  .spark:nth-of-type(7) { top: 88%; left: 52%; animation-duration: 7.5s; animation-delay: -4s; }
+}
+
+/* A slowly turning, blurred color wheel in the top left corner; its turning
+   colors shift the hues. The image has room around the wheel for the blur, so
+   it sits that far outside the box (29.9% each way); its opacity is in the image. */
+.swirl {
+  --size: max(78vmin, 65vw);
+  position: absolute;
+  top: calc(var(--size) * -0.28);
+  left: calc(var(--size) * -0.23);
+  width: var(--size);
+  aspect-ratio: 1;
+  animation: spin 70s linear infinite;
+  will-change: transform;
+}
+
+.swirl img {
+  position: absolute;
+  top: -29.9%;
+  left: -29.9%;
+  width: 159.8%;
+  height: 159.8%;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 0.6; }
+}
+
+@keyframes sparkle {
+  from { transform: scale(0.2); }
+  to { transform: scale(1.3); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Page ---------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Most of the sky shows behind tonight's dinner; darker behind the weeks. */
+  background: linear-gradient(transparent 240px, color-mix(in srgb, var(--bg) 72%, transparent) 620px);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 40px;
+  padding: 24px var(--gutter);
+}
+
+.site-name {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.site-header a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(1240px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  padding: 56px var(--gutter) 28px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+/* ---------- Tonight ---------- */
+
+.tonight {
+  padding: clamp(24px, 4vw, 56px) 0 clamp(40px, 5vw, 64px);
+  text-align: center;
+}
+
+.tonight h1 {
+  margin: 12px 0 20px;
+  font-size: clamp(38px, 7vw, 96px);
+  font-weight: 200;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.tonight .tomorrow {
+  display: inline-block;
+  padding: 10px 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+}
+
+.tomorrow span:first-child {
+  color: var(--text-soft);
+}
+
+/* ---------- Shopping list: a bar, closed until tapped ---------- */
+
+.shopping {
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.shopping summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  list-style: none;
+}
+
+.shopping summary::-webkit-details-marker {
+  display: none;
+}
+
+.shopping summary::after {
+  color: var(--accent);
+  content: "Visa";
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.shopping[open] summary::after {
+  content: "Dölj";
+}
+
+.shopping-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--deal) 20%, transparent);
+}
+
+.shopping-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.shopping h2 {
+  color: inherit;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* Stands out until the shop is done. */
+.shopping.is-prominent {
+  border-color: color-mix(in srgb, var(--deal) 55%, transparent);
+}
+
+.shopping.is-prominent h2 {
+  color: var(--deal);
+}
+
+.shopping > .meta {
+  padding: 0 20px 20px;
+}
+
+.shopping-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px 48px;
+  padding: 0 20px;
+}
+
+.shopping-groups section {
+  padding: 8px 0 12px;
+}
+
+.shopping-groups h3 {
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+
+.shopping-groups li,
+.sheet-deals li {
+  padding: 12px 0;
+}
+
+.shopping-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.shopping-price {
+  flex: none;
+  max-width: 50%;
+  color: var(--accent);
+  text-align: right;
+}
+
+/* ---------- The weeks ---------- */
+
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.week {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.week.is-current {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.week-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.week.is-current .week-head {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.week-head h2 {
+  font-size: 26px;
+}
+
+.week-head .meta {
+  width: 100%;
+}
+
+.week-tag {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.week.is-current .week-tag {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.week ul {
+  padding: 8px;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 12px;
+  line-height: 1.35;
+}
+
+.day + .day {
+  border-top: 1px solid var(--line);
+}
+
+.day-name small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.day.is-past {
+  color: var(--text-soft);
+}
+
+.day.is-past .day-marks {
+  opacity: 0.6;
+}
+
+.day.is-today {
+  border-color: transparent;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.day.is-today + .day {
+  border-color: transparent;
+}
+
+.day.is-today .day-name small,
+.day.is-today .meal {
+  color: inherit;
+}
+
+.day.is-today .meal {
+  font-weight: 600;
+}
+
+.day-marks {
+  display: flex;
+  gap: 4px;
+}
+
+.mark {
+  --tint: var(--text);
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 20%, transparent);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.mark-fish { --tint: var(--fish); }
+.mark-veg { --tint: var(--veg); }
+.mark-special { --tint: var(--special); }
+.mark-deal { --tint: var(--deal); color: var(--deal); }
+
+/* On the mint row the tints would vanish. */
+.day.is-today .mark {
+  background: var(--bg);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 28px;
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .weeks {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .shopping,
+  .legend {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- A meal's ingredients and offers ---------- */
+
+.sheet {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0f1d20;
+  color: var(--text);
+}
+
+.sheet::backdrop {
+  background: rgb(4 10 11 / 0.7);
+}
+
+.sheet h2 {
+  margin-bottom: 16px;
+}
+
+.sheet h3 {
+  margin: 20px 0 0;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.sheet form {
+  margin-top: 12px;
+}
+
+.sheet-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sheet-list li {
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+/* ---------- Home Assistant: small, for an iframe card ---------- */
+
+.ha-page {
+  padding: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.ha-shopping {
+  margin: 0 4px 6px;
+  color: var(--accent);
+}
+
+.ha-week {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.ha-week + .ha-week {
+  border-top: 1px solid var(--line);
+}
+
+.ha-week-label {
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.ha-week.is-current .ha-week-label {
+  color: var(--accent);
+}
+
+.ha-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.ha-day {
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.ha-day.is-today {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.ha-day-name {
+  color: var(--text-soft);
+  font-size: 11px;
+}
+
+.ha-day.is-today .ha-day-name {
+  color: var(--accent);
+}
+
+.ha-day .meal {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

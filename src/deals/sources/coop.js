@@ -1,13 +1,14 @@
 // Coop: the offers API that coop.se's store pages call. It needs the
 // subscription key that coop.se publishes in its own page config, so the key
-// is read from the store page on each fetch rather than hard-coded here.
+// is read from the store page on each fetch rather than hard-coded here. The
+// store list is another API with its own key, handled the same way.
 const { fetchJson, fetchText, formatSek, toIso } = require('../util');
 
 const STORE_PAGE = 'https://www.coop.se/butiker-erbjudanden/';
 
-async function getSubscriptionKey() {
+async function getSubscriptionKey(name) {
   const html = await fetchText(STORE_PAGE);
-  const match = html.match(/"extApimSubscriptionKey":"([0-9a-f]+)"/);
+  const match = html.match(new RegExp(`"${name}":"([0-9a-f]+)"`));
   if (!match) {
     throw new Error('hittade inte Coops API-nyckel (sidan kan ha ändrats)');
   }
@@ -44,8 +45,32 @@ function parseOffers(offers) {
   });
 }
 
+// Coop's stores in Sweden. Offers are looked up by ledger account number.
+function parseStores(json) {
+  return (Array.isArray(json) ? json : [])
+    .filter((store) => store.ledgerAccountNumber && store.name)
+    .map((store) => ({
+      id: `coop:${store.ledgerAccountNumber}`,
+      externalId: String(store.ledgerAccountNumber),
+      name: store.name,
+      address: store.address || '',
+      city: store.city || ''
+    }));
+}
+
+async function fetchStores() {
+  const key = await getSubscriptionKey('storeApiSubscriptionKey');
+  // The same filter as coop.se's store map: leaves out concepts without offers there.
+  return parseStores(
+    await fetchJson(
+      'https://proxy.api.coop.se/external/store/stores/map?conceptIds=12,6,95&invertFilter=true&api-version=v2',
+      { headers: { 'Ocp-Apim-Subscription-Key': key } }
+    )
+  );
+}
+
 async function fetchDeals(store) {
-  const key = await getSubscriptionKey();
+  const key = await getSubscriptionKey('extApimSubscriptionKey');
   const offers = await fetchJson(
     `https://external.api.coop.se/dke/offers/${encodeURIComponent(store.external_id)}?api-version=v2&clustered=true`,
     { headers: { 'Ocp-Apim-Subscription-Key': key } }
@@ -53,4 +78,4 @@ async function fetchDeals(store) {
   return parseOffers(offers);
 }
 
-module.exports = { fetchDeals, parseOffers };
+module.exports = { fetchDeals, fetchStores, parseOffers, parseStores };

@@ -63,7 +63,7 @@ async function fillSchedule({ replan = false, scope = 'generated', chosenStore, 
 
   const planning = await getDealPlanning(
     meals,
-    { shoppingStores: rules.shoppingStores, chosenStore: chosenStore || rules.shoppingStore },
+    { ...rules, shoppingStore: chosenStore || rules.shoppingStore },
     now
   );
   const from = toISODate(planning.period.start);
@@ -73,7 +73,10 @@ async function fillSchedule({ replan = false, scope = 'generated', chosenStore, 
     : null;
 
   const firstWeekStart = startOfWeek(now);
-  const weekStarts = Array.from({ length: rules.planningHorizonWeeks }, (_, i) =>
+  // Re-planning reaches the end of the period, also with a shorter horizon.
+  const periodWeeks = Math.ceil(Math.round((planning.period.end - firstWeekStart) / 86400000) / 7);
+  const weekCount = replan ? Math.max(rules.planningHorizonWeeks, periodWeeks) : rules.planningHorizonWeeks;
+  const weekStarts = Array.from({ length: weekCount }, (_, i) =>
     new Date(firstWeekStart.getFullYear(), firstWeekStart.getMonth(), firstWeekStart.getDate() + i * 7)
   );
 

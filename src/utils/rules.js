@@ -11,9 +11,13 @@ const DEFAULT_RULES = {
   prioritizeDeals: true,
   // Stores (deal_stores ids) used for the big weekly shop. Only one of them
   // is visited per shop: shoppingStore, or 'auto' for the one with deals
-  // for the most meals.
-  shoppingStores: ['willys:2120', 'ica:1003733', 'ica:1004224'],
+  // for the most meals. Empty until the household adds its stores.
+  shoppingStores: [],
   shoppingStore: 'auto',
+  // The big weekly shop is done on shoppingDay at the latest, and the food is
+  // for the shoppingCoversDays days from the day after (see dealPeriod).
+  shoppingDay: 'Torsdag',
+  shoppingCoversDays: 17,
   // Re-plan with the new deals every week and lock the days bought for
   // (see src/schedule/auto.js).
   autoPlan: false
@@ -51,6 +55,8 @@ function normalizeRules(rawRules) {
   rules.shoppingStores = Array.isArray(rules.shoppingStores)
     ? rules.shoppingStores.map(String).filter(Boolean)
     : [...DEFAULT_RULES.shoppingStores];
+  rules.shoppingDay = DAYS.includes(rules.shoppingDay) ? rules.shoppingDay : DEFAULT_RULES.shoppingDay;
+  rules.shoppingCoversDays = intInRange(rules.shoppingCoversDays, DEFAULT_RULES.shoppingCoversDays, 1, 21);
   rules.shoppingStore = typeof rules.shoppingStore === 'string' && rules.shoppingStore ? rules.shoppingStore : 'auto';
   return rules;
 }

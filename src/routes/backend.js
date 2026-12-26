@@ -15,6 +15,7 @@ const {
   updateScheduleEntry
 } = require('../data/store');
 const {
+  DAYS,
   getISOWeekNumber,
   mealsUsedNearWeek,
   pickRandomMealForDay,
@@ -26,12 +27,14 @@ const { updateUsername, updateUserPasswordHash } = require('../db');
 const { getDealStores, setCategoryOverride, setDealStoreEnabled } = require('../data/deals');
 const { getDealsForDisplay } = require('../deals/display');
 const { refreshDeals } = require('../deals');
+const { addStore, removeStore, searchStores } = require('../deals/stores');
 const { EVERYDAY_CATEGORIES } = require('../deals/categories');
 const { getDealPlanning, ingredientCategory } = require('../deals/meal-deals');
 const { getCategoryOverrides } = require('../data/deals');
 const { nameKey } = require('../data/deal-name');
 const { version: appVersion } = require('../../package.json');
 const { LIMITS, secret, text, textList } = require('../utils/input');
+const { planningTimeText } = require('../schedule/auto');
 const { dayText, fillSchedule, periodLabel, shortDate } = require('../schedule/fill');
 
 const router = express.Router();
@@ -89,9 +92,9 @@ function whenText(iso) {
 }
 
 // Lines about the automatic weekly planning for the schedule tab, or null
-// when it's off (see schedule/auto.js).
-async function autoPlanStatus(rules) {
-  if (!rules.autoPlan) return null;
+// when it's off or there are no stores (see schedule/auto.js).
+async function autoPlanStatus(rules, hasStores) {
+  if (!rules.autoPlan || !hasStores) return null;
   const state = (await getSetting('autoPlan')) || {};
   const lines = [];
   if (state.plannedAt && state.plannedError) {
@@ -101,7 +104,7 @@ async function autoPlanStatus(rules) {
     lines.push(`Planerades automatiskt ${whenText(state.plannedAt)}${store}.`);
   }
   if (state.plannedWeek !== toISODate(startOfWeek(new Date()))) {
-    lines.push('Planerar om måndag–torsdag när veckans erbjudanden har kommit, senast tisdag kl. 06.');
+    lines.push(`Planerar om ${planningTimeText(rules)}.`);
   }
   if (state.lockedAt) {
     const lastDay = new Date(new Date(`${state.lockedUntil}T00:00:00`).getTime() - 1);
@@ -116,11 +119,14 @@ async function renderBackend(req, res, options = {}) {
   const rules = await getCurrentRules();
   const overrides = await getCategoryOverrides();
   const meals = (await getMeals()).sort((a, b) => a.name.localeCompare(b.name, 'sv'));
-  const planning = await getDealPlanning(meals, { shoppingStores: rules.shoppingStores, chosenStore: rules.shoppingStore });
+  const planning = await getDealPlanning(meals, rules);
+  // Without stores there are no offers, and everything about them is hidden.
+  const dealStores = await getDealStores();
+  const hasStores = dealStores.length > 0;
   const mealsWithDeals = meals.map((meal) => ({
     ...meal,
     mainCategories: planning.mainByMealId.get(meal.id),
-    ingredientCategories: (meal.ingredients || []).map((ingredient) => ({
+    ingredientCategories: (hasStores ? meal.ingredients || [] : []).map((ingredient) => ({
       name: ingredient,
       category: ingredientCategory(ingredient, overrides),
       manual: overrides.has(nameKey(ingredient))
@@ -128,10 +134,9 @@ async function renderBackend(req, res, options = {}) {
   }));
   // For the schedule: the deal period, the store to shop at (and how the
   // shopping stores compare), and each deal meal's deals at that store.
-  const dealStores = await getDealStores();
   const storeName = (id) => (dealStores.find((s) => s.id === id) || {}).name || id;
   const dealPlanning = {
-    active: rules.prioritizeDeals,
+    active: rules.prioritizeDeals && hasStores,
     from: toISODate(planning.period.start),
     to: toISODate(planning.period.end),
     periodLabel: periodLabel(planning.period),
@@ -166,8 +171,9 @@ async function renderBackend(req, res, options = {}) {
     rules,
     schedules,
     dealPlanning,
-    autoPlanStatus: await autoPlanStatus(rules),
+    autoPlanStatus: await autoPlanStatus(rules, hasStores),
     dealStores,
+    hasStores,
     deals: await getDealsForDisplay(),
     everydayCategories: EVERYDAY_CATEGORIES,
     nextWeekStart: (() => {
@@ -175,6 +181,7 @@ async function renderBackend(req, res, options = {}) {
       return new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7);
     })(),
     today: toISODate(new Date()),
+    DAYS,
     EMPTY_DAY_NAME,
     LEFTOVERS_NAME,
     error: options.error || null
@@ -345,6 +352,29 @@ router.post('/deals/category', async (req, res) => {
   return done(req, res, message);
 });
 
+// Stores matching a town, name or address, from every chain (JSON).
+router.get('/deals/stores/search', async (req, res) => {
+  const query = text(req.query.q);
+  if (query.length < 2 || query.length > LIMITS.name) {
+    return res.status(400).json({ ok: false, error: 'Skriv minst två tecken, t.ex. en ort.' });
+  }
+  return res.json({ ok: true, ...(await searchStores(query)) });
+});
+
+router.post('/deals/stores', async (req, res) => {
+  const result = await addStore(text((req.body || {}).id));
+  return result.ok
+    ? done(req, res, `${result.name} har lagts till med ${result.count} erbjudanden.`)
+    : fail(req, res, result.status, result.error);
+});
+
+router.post('/deals/stores/:storeId/delete', async (req, res) => {
+  if (!(await removeStore(req.params.storeId))) {
+    return fail(req, res, 404, 'Butiken kunde inte hittas.');
+  }
+  return done(req, res, 'Butiken har tagits bort.');
+});
+
 router.post('/deals/stores/:storeId', async (req, res) => {
   const enabled = (req.body || {}).enabled === 'on';
   if (!(await setDealStoreEnabled(req.params.storeId, enabled))) {
@@ -365,6 +395,8 @@ router.post('/rules', async (req, res) => {
   const rules = normalizeRules({
     ...(await getCurrentRules()),
     shoppingStores,
+    shoppingDay: text(body.shoppingDay),
+    shoppingCoversDays: body.shoppingCoversDays,
     planningHorizonWeeks: body.planningHorizonWeeks,
     fishMealsPerWeek: body.fishMealsPerWeek,
     vegetarianMealsPerWeek: body.vegetarianMealsPerWeek,

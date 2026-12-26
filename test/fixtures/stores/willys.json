@@ -1,0 +1,29 @@
+[
+  {
+    "storeId": "2002",
+    "name": "",
+    "address": {
+      "line1": null,
+      "town": null,
+      "postalCode": null
+    }
+  },
+  {
+    "storeId": "2149",
+    "name": "Willys Alingsås Hagaplan",
+    "address": {
+      "line1": "Hagaplan",
+      "town": "Alingsås",
+      "postalCode": "441 34"
+    }
+  },
+  {
+    "storeId": "2120",
+    "name": "Willys Östersund Storsjö",
+    "address": {
+      "line1": "Minnesgärdsgränd 3",
+      "town": "Östersund",
+      "postalCode": "831 45"
+    }
+  }
+]

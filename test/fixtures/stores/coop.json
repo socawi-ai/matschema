@@ -1,0 +1,18 @@
+[
+  {
+    "storeId": 598,
+    "ledgerAccountNumber": "196183",
+    "name": "Coop Krylbo",
+    "address": "Järnvägsgatan 16",
+    "city": "Krylbo",
+    "postalCode": "77571"
+  },
+  {
+    "storeId": 1930,
+    "ledgerAccountNumber": "231900",
+    "name": "Stora Coop Östersund",
+    "address": "Chaufförvägen 27",
+    "city": "Östersund",
+    "postalCode": "83148"
+  }
+]

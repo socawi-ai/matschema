@@ -1,127 +1,115 @@
 <!doctype html>
 <html lang="sv">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matschema</title>
-    <script>
-      (function () {
-        let saved = null;
-        try { saved = localStorage.getItem('matschema-theme'); } catch (_err) {}
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-      })();
-    </script>
-    <link rel="stylesheet" href="/styles.css" />
+<%- include('partials/site-head', { title: 'Matschema' }) %>
   </head>
-  <body class="frontend-body">
+  <body>
     <%
       const shortDate = (iso) => { const [, m, d] = String(iso || '').split('-'); return d ? `${Number(d)}/${Number(m)}` : ''; };
+      const days = weeks.flatMap((week) => week.entries);
+      const todayIndex = days.findIndex((entry) => entry.date === today);
+      const tonight = days[todayIndex];
+      const tomorrow = todayIndex >= 0 ? days[todayIndex + 1] : null;
+      const marks = (entry) => [
+        entry.isFish && ['fish', '🐟', 'Fisk'],
+        entry.isVegetarian && ['veg', '🥕', 'Vegetariskt'],
+        entry.isSpecial && ['special', '⭐', 'Special'],
+        entry.isDeal && ['deal', '🏷', 'Erbjudande']
+      ].filter(Boolean);
+      const offers = (count) => `${count} ${count === 1 ? 'erbjudande' : 'erbjudanden'}`;
     %>
-    <main class="frontend-page">
-      <header class="frontend-hero">
-        <div>
-          <p class="frontend-eyebrow">Måltidsplanering</p>
-          <h1>Matschema <span class="app-version">v<%= appVersion %></span></h1>
-          <p class="frontend-lead">Den här veckan och två veckor framåt. Tryck på en rätt för att se ingredienserna. 🏷 betyder att huvudråvaran är på erbjudande.</p>
-        </div>
-        <div class="actions">
-          <button type="button" id="themeToggle" class="button secondary" aria-label="Byt färgtema">🌙 Mörkt läge</button>
-          <a class="button secondary" href="/auth/login">Admin</a>
-          <a class="button secondary" href="/frontend/ny">✨ Ny vy</a>
-        </div>
+    <%# Decoration only: a soft aurora sky behind the page. The sparks are for Firefox (see .spark in public/site.css). %>
+    <div class="backdrop" aria-hidden="true">
+      <span class="stars"></span>
+      <span class="stars stars-far"></span>
+      <span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span>
+      <span class="swirl"><img src="/backdrop/swirl.webp" alt="" width="561" height="561" /></span>
+    </div>
+
+    <div class="page">
+      <header class="site-header">
+        <p class="site-name">Matschema</p>
+        <a href="/auth/login">Admin</a>
       </header>
 
-      <% if (shopping) { %>
-        <!-- Closed until tapped; prominent before the shop (Mon–Thu, plan from this week), toned down otherwise. -->
-        <section class="shopping-card <%= shopping.prominent ? '' : 'shopping-quiet' %>">
-          <details>
+      <main class="site-main">
+        <% if (tonight) { %>
+          <section class="tonight">
+            <p>Ikväll, <%= tonight.day.toLowerCase() %> <%= shortDate(today) %></p>
+            <h1><%- include('partials/site-meal', { entry: tonight }) %></h1>
+            <% if (tomorrow) { %>
+              <p class="tomorrow"><span>Imorgon:</span> <%- include('partials/site-meal', { entry: tomorrow }) %></p>
+            <% } %>
+          </section>
+        <% } %>
+
+        <% if (shopping) { %>
+          <%# Closed until tapped; toned down once the shop is done. %>
+          <details class="shopping <%= shopping.prominent ? 'is-prominent' : '' %>">
             <summary>
-              <% if (shopping.prominent) { %>
-                <span class="shopping-title">🛒 Handla på <strong><%= shopping.storeName %></strong></span>
-                <span class="shopping-meta">för <%= shopping.periodLabel %> · <%= shopping.dealCount %> <%= shopping.dealCount === 1 ? 'erbjudande' : 'erbjudanden' %></span>
-              <% } else { %>
-                <span class="shopping-title">🛒 Handlat för <%= shopping.periodLabel %> på <%= shopping.storeName %></span>
-                <span class="shopping-meta"><%= shopping.dealCount %> <%= shopping.dealCount === 1 ? 'erbjudande' : 'erbjudanden' %></span>
-              <% } %>
+              <span class="shopping-icon" aria-hidden="true">🛒</span>
+              <div class="shopping-title">
+                <h2><%= shopping.prominent ? 'Handla på' : 'Handlat på' %> <%= shopping.storeName %></h2>
+                <p class="meta">för <%= shopping.periodLabel %> · <%= offers(shopping.dealCount) %></p>
+              </div>
             </summary>
             <% if (!shopping.groups.length) { %>
-              <p class="shopping-empty">Inga erbjudanden på planerade rätter just nu.</p>
+              <p class="meta">Inga erbjudanden på planerade rätter just nu.</p>
             <% } %>
             <div class="shopping-groups">
               <% shopping.groups.forEach(function(group) { %>
-                <div class="shopping-group">
+                <section>
                   <h3><%= group.emoji %> <%= group.label %></h3>
                   <ul>
                     <% group.deals.forEach(function(deal) { %>
                       <li>
-                        <strong><%= deal.name %></strong><% if (deal.extra) { %> <span class="shopping-extra"><%= deal.extra %></span><% } %>
-                        <span class="shopping-info"><%= deal.info.join(' · ') %></span>
-                        <span class="shopping-meals">→ <%= deal.meals.map((m) => `${m.name} (${m.days.join(', ')})`).join(', ') %></span>
+                        <div class="shopping-line">
+                          <span><%= deal.name %></span>
+                          <span class="shopping-price"><%= deal.info[0] %></span>
+                        </div>
+                        <p class="meta"><%= [deal.extra, ...deal.info.slice(1)].filter(Boolean).join(' · ') %></p>
+                        <p class="meta">→ <%= deal.meals.map((m) => `${m.name} (${m.days.join(', ')})`).join(', ') %></p>
                       </li>
                     <% }) %>
                   </ul>
-                </div>
+                </section>
               <% }) %>
             </div>
           </details>
-        </section>
-      <% } %>
+        <% } %>
 
-      <section class="frontend-weeks-grid">
-        <% weeks.forEach(function(week, weekIndex) { %>
-          <article class="frontend-week-card <%= weekIndex === 0 ? 'frontend-week-current' : '' %>">
-            <div class="frontend-week-head">
-              <h2>
-                Vecka <%= week.weekNumber %>
-                <span class="frontend-week-range"><%= shortDate(week.entries[0].date) %>–<%= shortDate(week.entries[6].date) %></span>
-              </h2>
-              <% if (weekIndex === 0) { %>
-                <span class="frontend-pill">Denna vecka</span>
-              <% } %>
-            </div>
+        <div class="weeks">
+          <% weeks.forEach(function(week, index) { %>
+            <section class="week<%= index === 0 ? ' is-current' : '' %>">
+              <header class="week-head">
+                <h2>Vecka <%= week.weekNumber %></h2>
+                <span class="week-tag"><%= ['Denna vecka', 'Nästa vecka', 'Om två veckor'][index] %></span>
+                <p class="meta"><%= shortDate(week.entries[0].date) %>–<%= shortDate(week.entries[6].date) %></p>
+              </header>
+              <ul>
+                <% week.entries.forEach(function(entry) { %>
+                  <li class="day<%= entry.date === today ? ' is-today' : entry.date < today ? ' is-past' : '' %>">
+                    <span class="day-name"><%= entry.day.slice(0, 3) %><small><%= entry.date === today ? 'Idag' : shortDate(entry.date) %></small></span>
+                    <%- include('partials/site-meal', { entry }) %>
+                    <span class="day-marks"><% marks(entry).forEach(function([type, mark, label]) { %><span class="mark mark-<%= type %>" role="img" aria-label="<%= label %>" title="<%= label %>"><%= mark %></span><% }) %></span>
+                  </li>
+                <% }) %>
+              </ul>
+            </section>
+          <% }) %>
+        </div>
 
-            <ul class="frontend-day-list">
-              <% week.entries.forEach(function(entry) {
-                   const isToday = entry.date === today;
-                   const isPlaceholder = !entry.mealId && (entry.mealName === 'Rester' || entry.mealName === 'Ej schemalagd ännu'); %>
-                <li class="frontend-day-item <%= isToday ? 'frontend-day-today' : '' %>">
-                  <span class="frontend-day-name">
-                    <%= entry.day %>
-                    <span class="frontend-day-date"><%= isToday ? 'Idag' : shortDate(entry.date) %></span>
-                  </span>
-                  <span class="frontend-meal-wrap">
-                    <% if (entry.hasIngredients) { %>
-                      <button type="button" class="frontend-meal-button" data-meal-id="<%= entry.mealId %>" title="<%= entry.isDeal ? 'Visa ingredienser och erbjudande' : 'Visa ingredienser' %>">
-                        <%= entry.mealName %>
-                      </button>
-                    <% } else { %>
-                      <span class="frontend-plain-meal <%= isPlaceholder ? 'frontend-meal-placeholder' : '' %>"><%= entry.mealName %></span>
-                    <% } %>
-                    <span class="frontend-meal-marks" aria-hidden="true"><%= entry.isFish ? '🐟' : '' %><%= entry.isVegetarian ? '🥕' : '' %><%= entry.isSpecial ? '⭐' : '' %><%= entry.isDeal ? '🏷' : '' %></span>
-                  </span>
-                </li>
-              <% }) %>
-            </ul>
-          </article>
-        <% }) %>
-      </section>
-    </main>
+        <p class="legend meta">
+          <span><span class="mark mark-fish">🐟</span> Fisk</span>
+          <span><span class="mark mark-veg">🥕</span> Vegetariskt</span>
+          <span><span class="mark mark-special">⭐</span> Special</span>
+          <% if (shopping) { %><span><span class="mark mark-deal">🏷</span> Huvudråvaran på erbjudande</span><% } %>
+        </p>
+      </main>
 
-    <dialog id="ingredientsDialog" class="ingredients-dialog">
-      <p class="frontend-eyebrow">Ingredienser</p>
-      <h3 id="ingredientsTitle"></h3>
-      <ul id="ingredientsList"></ul>
-      <div id="mealDeals" hidden>
-        <p class="frontend-eyebrow">🏷 Erbjudande hos <%= shopping ? shopping.storeName : '' %></p>
-        <ul id="mealDealsList"></ul>
-      </div>
-      <form method="dialog">
-        <button class="button secondary">Stäng</button>
-      </form>
-    </dialog>
+      <footer class="site-footer">Matschema v<%= appVersion %></footer>
+    </div>
 
-    <script type="application/json" id="meal-data"><%- JSON.stringify(plannedMeals).replace(/</g, '\\u003c') %></script>
-    <script src="/frontend.js"></script>
+<%- include('partials/site-dialog') %>
   </body>
 </html>

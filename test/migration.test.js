@@ -158,5 +158,33 @@ test('a fresh install with no JSON files just creates the tables', async () => {
   const userColumns = (await db.all('PRAGMA table_info(users)')).map((column) => column.name);
   assert.ok(userColumns.includes('session_version'));
   assert.equal(await db.get("SELECT * FROM settings WHERE key = 'rules'"), undefined);
+  assert.equal((await db.get('SELECT COUNT(*) AS n FROM deal_stores')).n, 0, 'no preset stores');
   await db.close();
+});
+
+test('an install that already had stores keeps them and its shopping stores', async () => {
+  const oldDefault = ['willys:2120', 'ica:1003733', 'ica:1004224'];
+  for (const [saved, expected] of [
+    [null, { shoppingStores: oldDefault }],
+    [{ fishMealsPerWeek: 2 }, { fishMealsPerWeek: 2, shoppingStores: oldDefault }],
+    [{ shoppingStores: ['lidl:se'] }, { shoppingStores: ['lidl:se'] }],
+    [{ shoppingStores: [] }, { shoppingStores: [] }]
+  ]) {
+    // A v0.5 database: everything up to migration 5.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'matschema-v05-'));
+    const db = await writeLegacyInstall(dir, { meals: [], schedules: [] });
+    await db.exec('DELETE FROM user_rules');
+    for (const migration of MIGRATIONS.slice(0, 5)) {
+      await migration.up(db, { dataDir: dir, afterCommit: [], startVersion: 0 });
+    }
+    await db.exec('PRAGMA user_version = 5');
+    if (saved) await db.run("INSERT INTO settings VALUES ('rules', ?, 'now')", JSON.stringify(saved));
+
+    await runMigrations(db, dir);
+
+    assert.equal((await db.get('SELECT COUNT(*) AS n FROM deal_stores')).n, 5);
+    const rules = await db.get("SELECT value_json FROM settings WHERE key = 'rules'");
+    assert.deepEqual(JSON.parse(rules.value_json), expected);
+    await db.close();
+  }
 });

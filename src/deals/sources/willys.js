@@ -40,8 +40,25 @@ function parseOffers(json) {
   });
 }
 
+// Every Willys store in Sweden, as willys.se's own store picker lists them.
+function parseStores(json) {
+  return (Array.isArray(json) ? json : [])
+    .filter((store) => store.storeId && store.name && store.address && store.address.town)
+    .map((store) => ({
+      id: `willys:${store.storeId}`,
+      externalId: String(store.storeId),
+      name: store.name,
+      address: store.address.line1 || '',
+      city: store.address.town
+    }));
+}
+
+async function fetchStores() {
+  return parseStores(await fetchJson('https://www.willys.se/axfood/rest/store'));
+}
+
 async function fetchDeals(store) {
   return parseOffers(await fetchJson(offersUrl(store.external_id)));
 }
 
-module.exports = { fetchDeals, parseOffers };
+module.exports = { fetchDeals, fetchStores, parseOffers, parseStores };
